@@ -1,0 +1,244 @@
+
+
+HI-TECH Software LITE Macro Assembler (PIC18) V9.63PL3 build 4692 
+                                                       Wed Feb 11 16:36:23 2026
+
+HI-TECH Software Omniscient Code Generator build 4692
+     1  000000                     opt subtitle "HI-TECH Software Omniscient Code G
+                                 enerator build 4692"
+     2                           
+     3                           	processor	18F4620
+     4  000000                     porta	equ	0F80h
+     5  000000                     portb	equ	0F81h
+     6  000000                     portc	equ	0F82h
+     7  000000                     portd	equ	0F83h
+     8  000000                     porte	equ	0F84h
+     9  000000                     lata	equ	0F89h
+    10  000000                     latb	equ	0F8Ah
+    11  000000                     latc	equ	0F8Bh
+    12  000000                     latd	equ	0F8Ch
+    13  000000                     late	equ	0F8Dh
+    14  000000                     trisa	equ	0F92h
+    15  000000                     trisb	equ	0F93h
+    16  000000                     trisc	equ	0F94h
+    17  000000                     trisd	equ	0F95h
+    18  000000                     trise	equ	0F96h
+    19  000000                     pie1	equ	0F9Dh
+    20  000000                     pir1	equ	0F9Eh
+    21  000000                     ipr1	equ	0F9Fh
+    22  000000                     pie2	equ	0FA0h
+    23  000000                     pir2	equ	0FA1h
+    24  000000                     ipr2	equ	0FA2h
+    25  000000                     t3con	equ	0FB1h
+    26  000000                     tmr3l	equ	0FB2h
+    27  000000                     tmr3h	equ	0FB3h
+    28  000000                     ccp1con	equ	0FBDh
+    29  000000                     ccpr1l	equ	0FBEh
+    30  000000                     ccpr1h	equ	0FBFh
+    31  000000                     adcon1	equ	0FC1h
+    32  000000                     adcon0	equ	0FC2h
+    33  000000                     adresl	equ	0FC3h
+    34  000000                     adresh	equ	0FC4h
+    35  000000                     sspcon2	equ	0FC5h
+    36  000000                     sspcon1	equ	0FC6h
+    37  000000                     sspstat	equ	0FC7h
+    38  000000                     sspadd	equ	0FC8h
+    39  000000                     sspbuf	equ	0FC9h
+    40  000000                     t2con	equ	0FCAh
+    41  000000                     pr2	equ	0FCBh
+    42  000000                     tmr2	equ	0FCCh
+    43  000000                     t1con	equ	0FCDh
+    44  000000                     tmr1l	equ	0FCEh
+    45  000000                     tmr1h	equ	0FCFh
+    46  000000                     rcon	equ	0FD0h
+    47  000000                     wdtcon	equ	0FD1h
+    48  000000                     lvdcon	equ	0FD2h
+    49  000000                     osccon	equ	0FD3h
+    50  000000                     t0con	equ	0FD5h
+    51  000000                     tmr0l	equ	0FD6h
+    52  000000                     tmr0h	equ	0FD7h
+    53  000000                     status	equ	0FD8h
+    54  000000                     fsr2	equ	0FD9h
+    55  000000                     fsr2l	equ	0FD9h
+    56  000000                     fsr2h	equ	0FDAh
+    57  000000                     plusw2	equ	0FDBh
+    58  000000                     preinc2	equ	0FDCh
+    59  000000                     postdec2	equ	0FDDh
+    60  000000                     postinc2	equ	0FDEh
+    61  000000                     indf2	equ	0FDFh
+    62  000000                     bsr	equ	0FE0h
+    63  000000                     fsr1	equ	0FE1h
+    64  000000                     fsr1l	equ	0FE1h
+    65  000000                     fsr1h	equ	0FE2h
+    66  000000                     plusw1	equ	0FE3h
+    67  000000                     preinc1	equ	0FE4h
+    68  000000                     postdec1	equ	0FE5h
+    69  000000                     postinc1	equ	0FE6h
+    70  000000                     indf1	equ	0FE7h
+    71  000000                     wreg	equ	0FE8h
+    72  000000                     fsr0	equ	0FE9h
+    73  000000                     fsr0l	equ	0FE9h
+    74  000000                     fsr0h	equ	0FEAh
+    75  000000                     plusw0	equ	0FEBh
+    76  000000                     preinc0	equ	0FECh
+    77  000000                     postdec0	equ	0FEDh
+    78  000000                     postinc0	equ	0FEEh
+    79  000000                     indf0	equ	0FEFh
+    80  000000                     intcon3	equ	0FF0h
+    81  000000                     intcon2	equ	0FF1h
+    82  000000                     intcon	equ	0FF2h
+    83  000000                     prod	equ	0FF3h
+    84  000000                     prodl	equ	0FF3h
+    85  000000                     prodh	equ	0FF4h
+    86  000000                     tablat	equ	0FF5h
+    87  000000                     tblptr	equ	0FF6h
+    88  000000                     tblptrl	equ	0FF6h
+    89  000000                     tblptrh	equ	0FF7h
+    90  000000                     tblptru	equ	0FF8h
+    91  000000                     pcl	equ	0FF9h
+    92  000000                     pclat	equ	0FFAh
+    93  000000                     pclath	equ	0FFAh
+    94  000000                     pclatu	equ	0FFBh
+    95  000000                     stkptr	equ	0FFCh
+    96  000000                     tosl	equ	0FFDh
+    97  000000                     tosh	equ	0FFEh
+    98  000000                     tosu	equ	0FFFh
+    99                           	global	__ramtop
+   100                           	global	__accesstop
+   101                           	GLOBAL	__activetblptr
+   102  000000                     __activetblptr	EQU	0
+   103                           	GLOBAL	__smallconst,__Lsmallconst
+   104  000000                     __smallconst	EQU	__Lsmallconst
+   105                           	GLOBAL	__mediumconst,__Lmediumconst
+   106  000000                     __mediumconst	EQU	__Lmediumconst
+   107                           	GLOBAL	__Ldata
+   108  000000                     __Ldata	EQU	0
+   109                           ;Data sizes: Strings 0, constant 0, data 0, bss 
+                                 0, persistent 0 stack 1
+   110                           	global	_main
+   111                           	global	??_main
+   112                           	global	?_main
+   113                                   psect   text0,class=CODE,space=0,reloc=2
+   114                           
+   115                           	opt lm
+   116                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \Demo C\1234.c"
+   117                           	line	16
+   118  000000                     	__size_of_main	equ	__end_of_main-_main
+   119                           ;1234.c: 15: void main(void)
+   120                           ;1234.c: 16: {
+   121                           	
+   122  00FFCA                     _main:		; BSR set to: ?
+   123                           
+   124                           	opt stack 31
+   125                           	line	18
+   126  00FFCA  0E00               	movlw	low(0)
+   127  00FFCC  6E92               	movwf	((c:3986)),c	;volatile
+   128                           	line	19
+   129                           ;1234.c: 19: TRISB = 0;
+   130  00FFCE  0E00               	movlw	low(0)
+   131  00FFD0  6E93               	movwf	((c:3987)),c	;volatile
+   132                           	line	20
+   133                           ;1234.c: 20: TRISC = 0;
+   134  00FFD2  0E00               	movlw	low(0)
+   135  00FFD4  6E94               	movwf	((c:3988)),c	;volatile
+   136                           	line	21
+   137                           ;1234.c: 21: TRISD = 0;
+   138  00FFD6  0E00               	movlw	low(0)
+   139  00FFD8  6E95               	movwf	((c:3989)),c	;volatile
+   140                           	line	22
+   141                           ;1234.c: 22: TRISE = 0;
+   142  00FFDA  0E00               	movlw	low(0)
+   143  00FFDC  6E96               	movwf	((c:3990)),c	;volatile
+   144                           	line	23
+   145                           ;1234.c: 23: ADCON1 = 0x0F;
+   146  00FFDE  0100               	movlb	0	; () banked
+   147  00FFE0  6FFF               	movwf	(??_main+0+0)&0ffh
+   148  00FFE2  0E0F               	movlw	low(0Fh)
+   149  00FFE4  6EC1               	movwf	((c:4033)),c
+   150  00FFE6  0100               	movlb	0	; () banked
+   151  00FFE8  51FF               	movf	(??_main+0+0)&0ffh,w
+   152                           	line	25
+   153                           ;1234.c: 25: PORTA = 1;
+   154  00FFEA  0E01               	movlw	low(01h)
+   155  00FFEC  6E80               	movwf	((c:3968)),c	;volatile
+   156                           	line	26
+   157                           ;1234.c: 26: PORTB = 2;
+   158  00FFEE  0E02               	movlw	low(02h)
+   159  00FFF0  6E81               	movwf	((c:3969)),c	;volatile
+   160                           	line	27
+   161                           ;1234.c: 27: PORTC = 3;
+   162  00FFF2  0E03               	movlw	low(03h)
+   163  00FFF4  6E82               	movwf	((c:3970)),c	;volatile
+   164                           	line	28
+   165                           ;1234.c: 28: PORTD = 4;
+   166  00FFF6  0E04               	movlw	low(04h)
+   167  00FFF8  6E83               	movwf	((c:3971)),c	;volatile
+   168                           	line	30
+   169                           ;1234.c: 30: while(1);
+   170                           	
+   171  00FFFA                     l111:		; BSR set to: ?
+   172                           
+   173                           	
+   174  00FFFA                     l110:		; BSR set to: ?
+   175                           
+   176  00FFFA  D7FF               	goto	l110
+   177                           	global	start
+   178  00FFFC  EF00  F000         	goto	start
+   179                           	opt stack 0
+   180                           GLOBAL __end_of_main
+   181  010000                     	__end_of_main:
+   182                           	FNSIZE	_main,1,0
+   183                           ; =============== function _main ends ==========
+                                 ==
+   184                           
+   185                                   psect   text1,class=CODE,space=0,reloc=2
+   186                           	line	32
+   187                           
+   188                           	opt lm
+   189                           	signat	_main,88
+   190                           	FNROOT	_main
+   191                                   psect   const,class=CODE,space=0,reloc=2
+   192                           	global	_ADCON1
+   193  000000                     _ADCON1	equ	0xFC1
+   194                           	global	_PORTA
+   195  000000                     _PORTA	equ	0xF80
+   196                           	global	_PORTB
+   197  000000                     _PORTB	equ	0xF81
+   198                           	global	_PORTC
+   199  000000                     _PORTC	equ	0xF82
+   200                           	global	_PORTD
+   201  000000                     _PORTD	equ	0xF83
+   202                           	global	_TRISA
+   203  000000                     _TRISA	equ	0xF92
+   204                           	global	_TRISB
+   205  000000                     _TRISB	equ	0xF93
+   206                           	global	_TRISC
+   207  000000                     _TRISC	equ	0xF94
+   208                           	global	_TRISD
+   209  000000                     _TRISD	equ	0xF95
+   210                           	global	_TRISE
+   211  000000                     _TRISE	equ	0xF96
+   212                           	psect	intsave_regs,class=BIGRAM,space=1
+   213                           	PSECT	param0,class=BANK0,space=1
+   214                           	GLOBAL	__Lparam0
+   215                           	FNCONF	param0,??,?
+   216                           GLOBAL	__Lparam, __Hparam
+   217                           GLOBAL	__Lparam0, __Hparam0
+   218  000000                     __Lparam	EQU	__Lparam0
+   219  000000                     __Hparam	EQU	__Hparam0
+
+
+HI-TECH Software PICC-18 Macro Assembler V9.63PL3 build 4692 
+Symbol Table                                           Wed Feb 11 16:36:23 2026
+
+          l110 FFFA            l111 FFFA           _main FFCA  
+         start 0000          ?_main 00FF          _PORTA 000F80  
+        _PORTB 000F81          _PORTC 000F82          _PORTD 000F83  
+        _TRISA 000F92          _TRISB 000F93          _TRISC 000F94  
+        _TRISD 000F95          _TRISE 000F96   __end_of_main 0000  
+       ??_main 00FF  __activetblptr 000000         _ADCON1 000FC1  
+       __Ldata 000000   __mediumconst 1000     __accesstop 0080  
+      __Hparam 0100        __Lparam 00FF        __ramtop 1000  
+__Lmediumconst 1000    __smallconst 1000       __Hparam0 0100  
+     __Lparam0 00FF   __Lsmallconst 1000  

@@ -1,0 +1,16 @@
+_Wait_ms: CODE, 7830 0 126
+_LCD_Inst: CODE, 8058 0 78
+_ReadKey: CODE, 8136 0 76
+_main: CODE, 4142 0 1210
+___awdiv: CODE, 7248 0 304
+_LCD_Out: CODE, 6464 0 392
+_GetKey: CODE, 5352 0 660
+___aldiv: CODE, 6012 0 452
+___wmul: CODE, 7956 0 102
+_LCD_Move: CODE, 7698 0 132
+_LCD_Strobe: CODE, 8326 0 20
+_LCD_Pause: CODE, 8272 0 54
+___almod: CODE, 6856 0 392
+_LCD_Write: CODE, 8212 0 60
+_LCD_Init: CODE, 7552 0 146
+Total: 4204

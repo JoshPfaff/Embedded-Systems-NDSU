@@ -1,0 +1,23 @@
+_UART_PutNum: CODE, 5390 0 556
+_UART_PutChar: CODE, 8648 0 16
+_Beep: CODE, 8032 0 94
+_UART_PutString: CODE, 8284 0 70
+_Wait_ms: CODE, 7796 0 126
+_LCD_Inst: CODE, 8206 0 78
+_IntServe: CODE, 7922 0 110
+_main: CODE, 4268 0 1122
+_UART_CRLF: CODE, 8586 0 42
+_LCD_Out: CODE, 6398 0 392
+___aldiv: CODE, 5946 0 452
+_RandomTempo: CODE, 8126 0 80
+_LCD_Move: CODE, 7664 0 132
+_LCD_Strobe: CODE, 8628 0 20
+_UART_PutSignedNum: CODE, 8354 0 60
+_LCD_Pause: CODE, 8532 0 54
+___almod: CODE, 6790 0 392
+___lwdiv: CODE, 7182 0 184
+_LCD_Write: CODE, 8414 0 60
+_LCD_Init: CODE, 7518 0 146
+_WaitForTap: CODE, 8474 0 58
+___lwmod: CODE, 7366 0 152
+Total: 4396

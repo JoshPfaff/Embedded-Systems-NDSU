@@ -1,0 +1,523 @@
+HI-TECH Software C Compiler 
+
+Linker command line:
+
+\
+  --edf=C:\Program Files (x86)\HI-TECH Software\PICC-18\PRO\9.63\dat\en_msgs.txt \
+  -cs -h+Term Project.sym -z -Q18F4620 -ol.obj -MTerm Project.map -E1 \
+  -ACODE=0800h-0FFFFh -ACONST=00h-0FFFFh -ASMALLCONST=01000h-010FFhx240 \
+  -AMEDIUMCONST=01000h-0FFFFh -ARAM=00h-0FFhx15,0F00h-0F7Fh \
+  -ABIGRAM=00h-0F7Fh -ACOMRAM=00h-07Fh -AABS1=00h-0F7Fh -ABANK0=00h-0FFh \
+  -ABANK1=0100h-01FFh -ABANK2=0200h-02FFh -ABANK3=0300h-03FFh \
+  -ABANK4=0400h-04FFh -ABANK5=0500h-05FFh -ABANK6=0600h-06FFh \
+  -ABANK7=0700h-07FFh -ABANK8=0800h-08FFh -ABANK9=0900h-09FFh \
+  -ABANK10=0A00h-0AFFh -ABANK11=0B00h-0BFFh -ABANK12=0C00h-0CFFh \
+  -ABANK13=0D00h-0DFFh -ABANK14=0E00h-0EFFh -ABANK15=0F00h-0F7Fh \
+  -ANVRAM=0F00h-0F7Fh \
+  -preset_vec=0800h,intcode=0808h,intcodelo,powerup,init,end_init \
+  -pramtop=01000h -psmallconst=SMALLCONST -pmediumconst=MEDIUMCONST \
+  -pconst=CONST -pparam1=BANK1 -AFARRAM=00h-00h -ACONFIG=0300000h-030000Dh \
+  -pconfig=CONFIG -AIDLOC=0200000h-0200007h -pidloc=IDLOC \
+  -AEEDATA=0F00000h-0F003FFh -peeprom_data=EEDATA \
+  -prdata=COMRAM,nvrram=COMRAM,nvbit=COMRAM,rbss=COMRAM,rbit=COMRAM \
+  -pfarbss=FARRAM,fardata=FARRAM \
+  -pintsave_regs=BIGRAM,bigbss=BIGRAM,bigdata=BIGRAM -pbss=RAM \
+  -pidata=CODE,irdata=CODE,ibigdata=CODE,ifardata=CODE \
+  C:\Users\pfaff\AppData\Local\Temp\stik.obj Term Project.obj 
+
+Object code version is 3.10
+
+Machine type is 18F4620
+
+Call graph: (short form)
+
+*_main size 0,11 offset 0
+     _LCD_Init size 0,1 offset 11
+         _LCD_Inst size 1,1 offset 13
+             _LCD_Strobe size 0,0 offset 31
+                 _LCD_Pause size 0,2 offset 31
+             _Wait_ms size 2,4 offset 15
+         _Wait_ms size 2,4 offset 15
+     _LCD_Move size 2,0 offset 11
+         _LCD_Inst size 1,1 offset 13
+     _LCD_Write size 1,1 offset 29
+         _LCD_Strobe size 0,0 offset 31
+     ___lmul size 8,4 offset 11
+     ___lldiv size 8,6 offset 11
+*    _LCD_Out size 6,12 offset 11
+         _LCD_Write size 1,1 offset 29
+         ___almod size 8,3 offset 29
+*        ___aldiv size 8,7 offset 29
+     _Beep size 0,4 offset 11
+     _Wait_ms size 2,4 offset 15
+     _NeoPixel_Display size 3,0 offset 11
+
+Estimated maximum call depth: 4
+
+*intlevel2 size 0,0 offset 44
+*    _IntServe size 0,13 offset 44
+
+Estimated maximum call depth: 1
+
+
+                Name          Link     Load   Length Selector Space Scale
+C:\Users\pfaff\AppData\Local\Temp\stik.obj
+                end_init       824      824       12     404     0
+                init           818      818        C     404     0
+                reset_vec      800      800        4     400     0
+Term Project.obj
+                intcode        808      808       10     404     0
+                smallcons     1000     1000       16     800     0
+                text13        2432     2432       7E     80B     0
+                text14        2574     2574       36     80B     0
+                text12        25AA     25AA       14     80B     0
+                text10        24B0     24B0       4E     80B     0
+                text11        24FE     24FE       3C     80B     0
+                text15        20F4     20F4       F6     80B     0
+                text9         1CCE     1CCE      188     80B     0
+                text2         23AE     23AE       84     80B     0
+                text3         1E56     1E56      188     80B     0
+                text1         21EA     21EA       A4     80B     0
+                text0         1016     1016      AF4     80B     0
+                text7         2320     2320       8E     80B     0
+                text8         1B0A     1B0A      1C4     80B     0
+                text6         253A     253A       3A     80B     0
+                text4         1FDE     1FDE      116     80B     0
+                text5         228E     228E       92     80B     0
+
+COMMON          param1         100      100       39     100     1
+
+TOTAL           Name          Link     Load   Length  Space
+        CLASS   CODE           
+                end_init       824      824       12     0
+                intcode        808      808       10     0
+                init           818      818        C     0
+                reset_vec      800      800        4     0
+                text13        2432     2432       7E     0
+                text14        2574     2574       36     0
+                text12        25AA     25AA       14     0
+                text10        24B0     24B0       4E     0
+                text11        24FE     24FE       3C     0
+                text15        20F4     20F4       F6     0
+                text9         1CCE     1CCE      188     0
+                text2         23AE     23AE       84     0
+                text3         1E56     1E56      188     0
+                text1         21EA     21EA       A4     0
+                text0         1016     1016      AF4     0
+                text7         2320     2320       8E     0
+                text8         1B0A     1B0A      1C4     0
+                text6         253A     253A       3A     0
+                text4         1FDE     1FDE      116     0
+                text5         228E     228E       92     0
+
+        CLASS   CONST          
+
+        CLASS   SMALLCONST     
+                smallcons     1000     1000       16     0
+
+        CLASS   MEDIUMCONST    
+
+        CLASS   RAM            
+
+        CLASS   BIGRAM         
+
+        CLASS   COMRAM         
+
+        CLASS   ABS1           
+                abs_s1           0        0       11     1
+
+        CLASS   BANK0          
+
+        CLASS   BANK1          
+                param1         100      100       39     1
+
+        CLASS   BANK2          
+
+        CLASS   BANK3          
+
+        CLASS   BANK4          
+
+        CLASS   BANK5          
+
+        CLASS   BANK6          
+
+        CLASS   BANK7          
+
+        CLASS   BANK8          
+
+        CLASS   BANK9          
+
+        CLASS   BANK10         
+
+        CLASS   BANK11         
+
+        CLASS   BANK12         
+
+        CLASS   BANK13         
+
+        CLASS   BANK14         
+
+        CLASS   BANK15         
+
+        CLASS   NVRAM          
+
+        CLASS   FARRAM         
+
+        CLASS   CONFIG         
+
+        CLASS   IDLOC          
+
+        CLASS   EEDATA         
+
+
+
+SEGMENTS        Name           Load    Length   Top     Selector    Space Class
+
+                param1          000100  000039  000139       100       1  BANK1   
+                reset_vec       000800  000004  000804       400       0  CODE    
+                intcode         000808  00002E  000836       404       0  CODE    
+                smallconst      001000  000016  001016       800       0  SMALLCON
+                idata           001016  0015A8  0025BE       80B       0  CODE    
+
+
+UNUSED ADDRESS RANGES
+
+        BANK0            000011-0000FF
+        BANK1            000139-0001FF
+        BANK10           000A00-000AFF
+        BANK11           000B00-000BFF
+        BANK12           000C00-000CFF
+        BANK13           000D00-000DFF
+        BANK14           000E00-000EFF
+        BANK15           000F00-000F7F
+        BANK2            000200-0002FF
+        BANK3            000300-0003FF
+        BANK4            000400-0004FF
+        BANK5            000500-0005FF
+        BANK6            000600-0006FF
+        BANK7            000700-0007FF
+        BANK8            000800-0008FF
+        BANK9            000900-0009FF
+        BIGRAM           000011-0000FF
+                         000139-000F7F
+        CODE             000804-000807
+                         000836-000FFF
+                         0025BE-00FFFF
+        COMRAM           000011-00007F
+        CONFIG           300000-30000D
+        CONST            000000-0007FF
+                         000804-000807
+                         000836-000FFF
+                         0025BE-00FFFF
+        EEDATA           F00000-F003FF
+        FARRAM           000000-000000
+        IDLOC            200000-200007
+        MEDIUMCONST      0025BE-00FFFF
+        NVRAM            000F00-000F7F
+        RAM              000011-0000FF
+                         000139-000F7F
+        SMALLCONST       0025BE-00FFFF
+
+                                  Symbol Table
+
+??_Beep                   param1       00010B
+??_IntServe               param1       00012C
+??_LCD_Init               param1       00010B
+??_LCD_Inst               param1       00010E
+??_LCD_Move               param1       00010D
+??_LCD_Out                param1       000111
+??_LCD_Pause              param1       00011F
+??_LCD_Strobe             param1       00011F
+??_LCD_Write              param1       00011E
+??_NeoPixel_Display       param1       00010E
+??_Wait_ms                param1       000111
+??___aldiv                param1       000125
+??___almod                param1       000125
+??___lldiv                param1       000113
+??___lmul                 param1       000113
+??_main                   param1       000100
+?_Beep                    param1       00010B
+?_IntServe                param1       00012C
+?_LCD_Init                param1       00010B
+?_LCD_Inst                param1       00010D
+?_LCD_Move                param1       00010B
+?_LCD_Out                 param1       00010B
+?_LCD_Pause               param1       00011F
+?_LCD_Strobe              param1       00011F
+?_LCD_Write               param1       00011D
+?_NeoPixel_Display        param1       00010B
+?_Wait_ms                 param1       00010F
+?___aldiv                 param1       00011D
+?___almod                 param1       00011D
+?___lldiv                 param1       00010B
+?___lmul                  param1       00010B
+?_main                    param1       000100
+Beep@i                    param1       00010B
+Beep@j                    param1       00010D
+LCD_Inst@c                param1       00010D
+LCD_Move@Col              param1       00010C
+LCD_Move@Row              param1       00010B
+LCD_Out@A                 param1       000112
+LCD_Out@D                 param1       00010F
+LCD_Out@DATA              param1       00010B
+LCD_Out@N                 param1       000110
+LCD_Out@i                 param1       000111
+LCD_Pause@x               param1       00011F
+LCD_Write@c               param1       00011D
+NeoPixel_Display@BLUE     param1       00010D
+NeoPixel_Display@GREEN    param1       00010C
+NeoPixel_Display@RED      param1       00010B
+Wait_ms@X                 param1       00010F
+Wait_ms@i                 param1       000111
+Wait_ms@j                 param1       000113
+_ADCON1                   (abs)        000FC1
+_Beep                     text7        002320
+_CCP1CON                  (abs)        000FBD
+_CCP1IE                   (abs)        007CEA
+_CCP1IF                   (abs)        007CF2
+_CCPR1                    (abs)        000FBE
+_GIE                      (abs)        007F97
+_IntServe                 text15       0020F4
+_LCD_Init                 text5        00228E
+_LCD_Inst                 text10       0024B0
+_LCD_Move                 text2        0023AE
+_LCD_Out                  text3        001E56
+_LCD_Pause                text14       002574
+_LCD_Strobe               text12       0025AA
+_LCD_Write                text11       0024FE
+_MSG0                     smallconst   001001
+_NeoPixel_Display         text6        00253A
+_PEIE                     (abs)        007F96
+_PIXEL                    (abs)        000000
+_PORTD                    (abs)        000F83
+_RA1                      (abs)        007C01
+_RC0                      (abs)        007C10
+_RD1                      (abs)        007C19
+_RD2                      (abs)        007C1A
+_RD3                      (abs)        007C1B
+_T0CON                    (abs)        000FD5
+_T0CS                     (abs)        007EAD
+_T1CON                    (abs)        000FCD
+_TIME                     (abs)        000009
+_TIME0                    (abs)        00000D
+_TIME1                    (abs)        000001
+_TMR0IE                   (abs)        007F95
+_TMR0IF                   (abs)        007F92
+_TMR0IP                   (abs)        007F8A
+_TMR0ON                   (abs)        007EAF
+_TMR1CS                   (abs)        007E69
+_TMR1IE                   (abs)        007CE8
+_TMR1IF                   (abs)        007CF0
+_TMR1IP                   (abs)        007CF8
+_TMR1ON                   (abs)        007E68
+_TRISA                    (abs)        000F92
+_TRISB                    (abs)        000F93
+_TRISC                    (abs)        000F94
+_TRISC2                   (abs)        007CA2
+_TRISD                    (abs)        000F95
+_TRISE                    (abs)        000F96
+_TRMT                     (abs)        007D61
+_TXREG                    (abs)        000FAD
+_Wait_ms                  text13       002432
+__Bnvbit                  nvbit        000011
+__Brbit                   rbit         000011
+__HRAM                    (abs)        000000
+__Habsbss0                (abs)        000011
+__Hbigbss                 bigbss       000139
+__Hbigdata                bigdata      000139
+__Hbss                    bss          000011
+__Hclrtext                clrtext      001016
+__Hconfig                 config       300000
+__Hconst                  const        001016
+__Hdata                   data         001016
+__Heeprom_data            eeprom_data  F00000
+__Hend_init               end_init     000836
+__Hfarbss                 farbss       000000
+__Hfardata                fardata      000000
+__Hibigdata               ibigdata     001016
+__Hidata                  idata        001016
+__Hidloc                  idloc        200000
+__Hifardata               ifardata     001016
+__Hinit                   init         000824
+__Hintcode                intcode      000818
+__Hintcodelo              intcodelo    000818
+__Hintentry               intentry     001016
+__Hintret                 intret       001016
+__Hintsave_regs           intsave_regs 000139
+__Hirdata                 irdata       001016
+__Hmediumconst            mediumconst  001016
+__Hnvbit                  nvbit        000088
+__Hnvram                  nvram        001016
+__Hnvrram                 nvrram       000011
+__Hparam                  param1       000139
+__Hparam0                 param0       001016
+__Hparam1                 param1       000139
+__Hparam10                param10      001016
+__Hparam11                param11      001016
+__Hparam12                param12      001016
+__Hparam13                param13      001016
+__Hparam14                param14      001016
+__Hparam15                param15      001016
+__Hparam2                 param2       001016
+__Hparam3                 param3       001016
+__Hparam4                 param4       001016
+__Hparam5                 param5       001016
+__Hparam6                 param6       001016
+__Hparam7                 param7       001016
+__Hparam8                 param8       001016
+__Hparam9                 param9       001016
+__Hpowerup                powerup      000818
+__Hramtop                 ramtop       001000
+__Hrbit                   rbit         000088
+__Hrbss                   rbss         000011
+__Hrdata                  rdata        000011
+__Hreset_vec              reset_vec    000804
+__Hrparam                 rparam       001016
+__Hsmallconst             smallconst   001016
+__Hstruct                 struct       000011
+__Htemp                   temp         000011
+__Htext                   text         001016
+__Htext0                  text0        001016
+__Htext1                  text1        001016
+__Htext10                 text10       001016
+__Htext11                 text11       001016
+__Htext12                 text12       001016
+__Htext13                 text13       001016
+__Htext14                 text14       001016
+__Htext15                 text15       001016
+__Htext2                  text2        001016
+__Htext3                  text3        001016
+__Htext4                  text4        001016
+__Htext5                  text5        001016
+__Htext6                  text6        001016
+__Htext7                  text7        001016
+__Htext8                  text8        001016
+__Htext9                  text9        001016
+__LRAM                    (abs)        000001
+__Labsbss0                (abs)        000000
+__Lbigbss                 bigbss       000139
+__Lbigdata                bigdata      000139
+__Lbss                    bss          000011
+__Lclrtext                clrtext      001016
+__Lconfig                 config       300000
+__Lconst                  const        001016
+__Ldata                   (abs)        000000
+__Leeprom_data            eeprom_data  F00000
+__Lend_init               end_init     000824
+__Lfarbss                 farbss       000000
+__Lfardata                fardata      000000
+__Libigdata               ibigdata     001016
+__Lidata                  idata        001016
+__Lidloc                  idloc        200000
+__Lifardata               ifardata     001016
+__Linit                   init         000818
+__Lintcode                intcode      000808
+__Lintcodelo              intcodelo    000818
+__Lintentry               intentry     001016
+__Lintret                 intret       001016
+__Lintsave_regs           intsave_regs 000139
+__Lirdata                 irdata       001016
+__Lmediumconst            mediumconst  001016
+__Lnvbit                  nvbit        000088
+__Lnvram                  nvram        001016
+__Lnvrram                 nvrram       000011
+__Lparam                  param1       000100
+__Lparam0                 param0       001016
+__Lparam1                 param1       000100
+__Lparam10                param10      001016
+__Lparam11                param11      001016
+__Lparam12                param12      001016
+__Lparam13                param13      001016
+__Lparam14                param14      001016
+__Lparam15                param15      001016
+__Lparam2                 param2       001016
+__Lparam3                 param3       001016
+__Lparam4                 param4       001016
+__Lparam5                 param5       001016
+__Lparam6                 param6       001016
+__Lparam7                 param7       001016
+__Lparam8                 param8       001016
+__Lparam9                 param9       001016
+__Lpowerup                powerup      000818
+__Lramtop                 ramtop       001000
+__Lrbit                   rbit         000088
+__Lrbss                   rbss         000011
+__Lrdata                  rdata        000011
+__Lreset_vec              reset_vec    000800
+__Lrparam                 rparam       001016
+__Lsmallconst             smallconst   001000
+__Lstruct                 struct       000011
+__Ltemp                   temp         000011
+__Ltext                   text         001016
+__Ltext0                  text0        001016
+__Ltext1                  text1        001016
+__Ltext10                 text10       001016
+__Ltext11                 text11       001016
+__Ltext12                 text12       001016
+__Ltext13                 text13       001016
+__Ltext14                 text14       001016
+__Ltext15                 text15       001016
+__Ltext2                  text2        001016
+__Ltext3                  text3        001016
+__Ltext4                  text4        001016
+__Ltext5                  text5        001016
+__Ltext6                  text6        001016
+__Ltext7                  text7        001016
+__Ltext8                  text8        001016
+__Ltext9                  text9        001016
+__S0                      (abs)        F00000
+__S1                      (abs)        000F00
+___aldiv                  text8        001B0A
+___aldiv@counter          param1       000125
+___aldiv@dividend         param1       00011D
+___aldiv@divisor          param1       000121
+___aldiv@quotient         param1       000127
+___aldiv@sign             param1       000126
+___almod                  text9        001CCE
+___almod@counter          param1       000126
+___almod@dividend         param1       00011D
+___almod@divisor          param1       000121
+___almod@sign             param1       000125
+___lldiv                  text4        001FDE
+___lldiv@counter          param1       000113
+___lldiv@dividend         param1       00010B
+___lldiv@divisor          param1       00010F
+___lldiv@quotient         param1       000114
+___lmul                   text1        0021EA
+___lmul@multiplicand      param1       00010F
+___lmul@multiplier        param1       00010B
+___lmul@product           param1       000113
+__accesstop               (abs)        000080
+__activetblptr            (abs)        000003
+__end_of_Beep             text7        0023AE
+__end_of_IntServe         text15       0021EA
+__end_of_LCD_Init         text5        002320
+__end_of_LCD_Inst         text10       0024FE
+__end_of_LCD_Move         text2        002432
+__end_of_LCD_Out          text3        001FDE
+__end_of_LCD_Pause        text14       0025AA
+__end_of_LCD_Strobe       text12       0025BE
+__end_of_LCD_Write        text11       00253A
+__end_of_NeoPixel_Display text6        002574
+__end_of_Wait_ms          text13       0024B0
+__end_of___aldiv          text8        001CCE
+__end_of___almod          text9        001E56
+__end_of___lldiv          text4        0020F4
+__end_of___lmul           text1        00228E
+__end_of_main             text0        001B0A
+__mediumconst             mediumconst  001016
+__ramtop                  ramtop       001000
+__smallconst              smallconst   001000
+_dT                       (abs)        000005
+_exit                     init         000818
+_main                     text0        001016
+int_func                  intcode      000808
+intlevel0                 text         0025BE
+intlevel1                 text         0025BE
+intlevel2                 text         0025BE
+intlevel3                 text         0025BE
+main@LastZone             param1       000100
+main@Zone                 param1       000106
+main@i                    param1       000102
+main@mm                   param1       000104
+start                     init         000818

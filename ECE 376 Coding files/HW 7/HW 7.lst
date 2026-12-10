@@ -1,0 +1,2819 @@
+
+
+HI-TECH Software LITE Macro Assembler (PIC18) V9.63PL3 build 4692 
+                                                       Mon Feb 23 15:08:37 2026
+
+HI-TECH Software Omniscient Code Generator build 4692
+     1  000000                     opt subtitle "HI-TECH Software Omniscient Code G
+                                 enerator build 4692"
+     2                           
+     3                           	processor	18F4620
+     4  000000                     porta	equ	0F80h
+     5  000000                     portb	equ	0F81h
+     6  000000                     portc	equ	0F82h
+     7  000000                     portd	equ	0F83h
+     8  000000                     porte	equ	0F84h
+     9  000000                     lata	equ	0F89h
+    10  000000                     latb	equ	0F8Ah
+    11  000000                     latc	equ	0F8Bh
+    12  000000                     latd	equ	0F8Ch
+    13  000000                     late	equ	0F8Dh
+    14  000000                     trisa	equ	0F92h
+    15  000000                     trisb	equ	0F93h
+    16  000000                     trisc	equ	0F94h
+    17  000000                     trisd	equ	0F95h
+    18  000000                     trise	equ	0F96h
+    19  000000                     pie1	equ	0F9Dh
+    20  000000                     pir1	equ	0F9Eh
+    21  000000                     ipr1	equ	0F9Fh
+    22  000000                     pie2	equ	0FA0h
+    23  000000                     pir2	equ	0FA1h
+    24  000000                     ipr2	equ	0FA2h
+    25  000000                     t3con	equ	0FB1h
+    26  000000                     tmr3l	equ	0FB2h
+    27  000000                     tmr3h	equ	0FB3h
+    28  000000                     ccp1con	equ	0FBDh
+    29  000000                     ccpr1l	equ	0FBEh
+    30  000000                     ccpr1h	equ	0FBFh
+    31  000000                     adcon1	equ	0FC1h
+    32  000000                     adcon0	equ	0FC2h
+    33  000000                     adresl	equ	0FC3h
+    34  000000                     adresh	equ	0FC4h
+    35  000000                     sspcon2	equ	0FC5h
+    36  000000                     sspcon1	equ	0FC6h
+    37  000000                     sspstat	equ	0FC7h
+    38  000000                     sspadd	equ	0FC8h
+    39  000000                     sspbuf	equ	0FC9h
+    40  000000                     t2con	equ	0FCAh
+    41  000000                     pr2	equ	0FCBh
+    42  000000                     tmr2	equ	0FCCh
+    43  000000                     t1con	equ	0FCDh
+    44  000000                     tmr1l	equ	0FCEh
+    45  000000                     tmr1h	equ	0FCFh
+    46  000000                     rcon	equ	0FD0h
+    47  000000                     wdtcon	equ	0FD1h
+    48  000000                     lvdcon	equ	0FD2h
+    49  000000                     osccon	equ	0FD3h
+    50  000000                     t0con	equ	0FD5h
+    51  000000                     tmr0l	equ	0FD6h
+    52  000000                     tmr0h	equ	0FD7h
+    53  000000                     status	equ	0FD8h
+    54  000000                     fsr2	equ	0FD9h
+    55  000000                     fsr2l	equ	0FD9h
+    56  000000                     fsr2h	equ	0FDAh
+    57  000000                     plusw2	equ	0FDBh
+    58  000000                     preinc2	equ	0FDCh
+    59  000000                     postdec2	equ	0FDDh
+    60  000000                     postinc2	equ	0FDEh
+    61  000000                     indf2	equ	0FDFh
+    62  000000                     bsr	equ	0FE0h
+    63  000000                     fsr1	equ	0FE1h
+    64  000000                     fsr1l	equ	0FE1h
+    65  000000                     fsr1h	equ	0FE2h
+    66  000000                     plusw1	equ	0FE3h
+    67  000000                     preinc1	equ	0FE4h
+    68  000000                     postdec1	equ	0FE5h
+    69  000000                     postinc1	equ	0FE6h
+    70  000000                     indf1	equ	0FE7h
+    71  000000                     wreg	equ	0FE8h
+    72  000000                     fsr0	equ	0FE9h
+    73  000000                     fsr0l	equ	0FE9h
+    74  000000                     fsr0h	equ	0FEAh
+    75  000000                     plusw0	equ	0FEBh
+    76  000000                     preinc0	equ	0FECh
+    77  000000                     postdec0	equ	0FEDh
+    78  000000                     postinc0	equ	0FEEh
+    79  000000                     indf0	equ	0FEFh
+    80  000000                     intcon3	equ	0FF0h
+    81  000000                     intcon2	equ	0FF1h
+    82  000000                     intcon	equ	0FF2h
+    83  000000                     prod	equ	0FF3h
+    84  000000                     prodl	equ	0FF3h
+    85  000000                     prodh	equ	0FF4h
+    86  000000                     tablat	equ	0FF5h
+    87  000000                     tblptr	equ	0FF6h
+    88  000000                     tblptrl	equ	0FF6h
+    89  000000                     tblptrh	equ	0FF7h
+    90  000000                     tblptru	equ	0FF8h
+    91  000000                     pcl	equ	0FF9h
+    92  000000                     pclat	equ	0FFAh
+    93  000000                     pclath	equ	0FFAh
+    94  000000                     pclatu	equ	0FFBh
+    95  000000                     stkptr	equ	0FFCh
+    96  000000                     tosl	equ	0FFDh
+    97  000000                     tosh	equ	0FFEh
+    98  000000                     tosu	equ	0FFFh
+    99                           	global	__ramtop
+   100                           	global	__accesstop
+   101                           	GLOBAL	__activetblptr
+   102  000000                     __activetblptr	EQU	3
+   103                           	GLOBAL	__smallconst,__Lsmallconst
+   104  000000                     __smallconst	EQU	__Lsmallconst
+   105                           	GLOBAL	__mediumconst,__Lmediumconst
+   106  000000                     __mediumconst	EQU	__Lmediumconst
+   107                           	GLOBAL	__Ldata
+   108  000000                     __Ldata	EQU	0
+   109  000000                     main@i	equ	??_main+0
+   110                           	global	main@i
+   111  000000                     main@d20	equ	??_main+2
+   112                           	global	main@d20
+   113  000000                     ___lwmod@counter	equ	??___lwmod+0
+   114                           	global	___lwmod@counter
+   115  000000                     ___lwmod@dividend	equ	?___lwmod+0
+   116                           	global	___lwmod@dividend
+   117  000000                     ___lwmod@divisor	equ	?___lwmod+2
+   118                           	global	___lwmod@divisor
+   119  000000                     LCD_Move@Row	equ	?_LCD_Move+0
+   120                           	global	LCD_Move@Row
+   121  000000                     LCD_Move@Col	equ	?_LCD_Move+1
+   122                           	global	LCD_Move@Col
+   123  000000                     LCD_Out@i	equ	??_LCD_Out+0
+   124                           	global	LCD_Out@i
+   125  000000                     LCD_Out@A	equ	??_LCD_Out+1
+   126                           	global	LCD_Out@A
+   127  000000                     LCD_Out@DATA	equ	?_LCD_Out+0
+   128                           	global	LCD_Out@DATA
+   129  000000                     LCD_Out@D	equ	?_LCD_Out+4
+   130                           	global	LCD_Out@D
+   131  000000                     LCD_Out@N	equ	?_LCD_Out+5
+   132                           	global	LCD_Out@N
+   133  000000                     SCI_Out@i	equ	??_SCI_Out+0
+   134                           	global	SCI_Out@i
+   135  000000                     SCI_Out@A	equ	??_SCI_Out+1
+   136                           	global	SCI_Out@A
+   137  000000                     SCI_Out@DATA	equ	?_SCI_Out+0
+   138                           	global	SCI_Out@DATA
+   139  000000                     SCI_Out@D	equ	?_SCI_Out+4
+   140                           	global	SCI_Out@D
+   141  000000                     SCI_Out@N	equ	?_SCI_Out+5
+   142                           	global	SCI_Out@N
+   143  000000                     ___aldiv@counter	equ	??___aldiv+0
+   144                           	global	___aldiv@counter
+   145  000000                     ___aldiv@sign	equ	??___aldiv+1
+   146                           	global	___aldiv@sign
+   147  000000                     ___aldiv@quotient	equ	??___aldiv+2
+   148                           	global	___aldiv@quotient
+   149  000000                     ___aldiv@dividend	equ	?___aldiv+0
+   150                           	global	___aldiv@dividend
+   151  000000                     ___aldiv@divisor	equ	?___aldiv+4
+   152                           	global	___aldiv@divisor
+   153  000000                     ___almod@sign	equ	??___almod+0
+   154                           	global	___almod@sign
+   155  000000                     ___almod@counter	equ	??___almod+1
+   156                           	global	___almod@counter
+   157  000000                     ___almod@dividend	equ	?___almod+0
+   158                           	global	___almod@dividend
+   159  000000                     ___almod@divisor	equ	?___almod+4
+   160                           	global	___almod@divisor
+   161  000000                     LCD_Write@c	equ	?_LCD_Write+0
+   162                           	global	LCD_Write@c
+   163  000000                     LCD_Inst@c	equ	?_LCD_Inst+0
+   164                           	global	LCD_Inst@c
+   165  000000                     Wait_ms@i	equ	??_Wait_ms+0
+   166                           	global	Wait_ms@i
+   167  000000                     Wait_ms@j	equ	??_Wait_ms+2
+   168                           	global	Wait_ms@j
+   169  000000                     Wait_ms@X	equ	?_Wait_ms+0
+   170                           	global	Wait_ms@X
+   171  000000                     LCD_Pause@x	equ	??_LCD_Pause+0
+   172                           	global	LCD_Pause@x
+   173                           ;Data sizes: Strings 0, constant 21, data 0, bss
+                                  0, persistent 0 stack 39
+   174                           	global	_main
+   175                           	global	??_main
+   176                           	global	?_main
+   177                                   psect   text0,class=CODE,space=0,reloc=2
+   178                           
+   179                           	opt lm
+   180                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\HW 7-1.c"
+   181                           	line	20
+   182  000000                     	__size_of_main	equ	__end_of_main-_main
+   183                           ;HW 7-1.c: 19: void main(void)
+   184                           ;HW 7-1.c: 20: {
+   185                           	
+   186  001018                     _main:		; BSR set to: ?
+   187                           
+   188                           	opt stack 31
+   189                           	line	21
+   190  001018  0E00               	movlw	low(0)
+   191  00101A  0100               	movlb	0	; () banked
+   192  00101C  0100               	movlb	0	; () banked
+   193  00101E  6FDB               	movwf	((main@d20))&0ffh
+   194  001020  0E00               	movlw	high(0)
+   195  001022  0100               	movlb	0	; () banked
+   196  001024  6FDC               	movwf	((main@d20+1))&0ffh
+   197                           	line	24
+   198                           ;HW 7-1.c: 22: unsigned int i, j;
+   199                           ;HW 7-1.c: 24: TRISA = 0;
+   200  001026  0E00               	movlw	low(0)
+   201  001028  6E92               	movwf	((c:3986)),c	;volatile
+   202                           	line	25
+   203                           ;HW 7-1.c: 25: TRISB = 0xFF;
+   204  00102A  6893               	setf	((c:3987)),c	;volatile
+   205                           	line	26
+   206                           ;HW 7-1.c: 26: TRISC = 0;
+   207  00102C  0E00               	movlw	low(0)
+   208  00102E  6E94               	movwf	((c:3988)),c	;volatile
+   209                           	line	27
+   210                           ;HW 7-1.c: 27: ADCON1 = 0x0F;
+   211  001030  0100               	movlb	0	; () banked
+   212  001032  6FDD               	movwf	(??_main+4+0)&0ffh
+   213  001034  0E0F               	movlw	low(0Fh)
+   214  001036  6EC1               	movwf	((c:4033)),c
+   215  001038  0100               	movlb	0	; () banked
+   216  00103A  51DD               	movf	(??_main+4+0)&0ffh,w
+   217                           	line	29
+   218                           ;HW 7-1.c: 29: LCD_Init();
+   219  00103C  EC81  F00C         	call	_LCD_Init	;wreg free
+   220                           	line	30
+   221                           ;HW 7-1.c: 30: LCD_Move(0,0); for (i=0; i<20; i+
+                                 +) LCD_Write(MSG0[i]);
+   222  001040  0100               	movlb	0	; () banked
+   223  001042  6FDD               	movwf	(??_main+4+0)&0ffh
+   224  001044  0E00               	movlw	low(0)
+   225  001046  0100               	movlb	0	; () banked
+   226  001048  0100               	movlb	0	; () banked
+   227  00104A  6FE0               	movwf	(0+(?_LCD_Move+01h))&0ffh
+   228  00104C  0100               	movlb	0	; () banked
+   229  00104E  51DD               	movf	(??_main+4+0)&0ffh,w
+   230  001050  0100               	movlb	0	; () banked
+   231  001052  6FDE               	movwf	(??_main+5+0)&0ffh
+   232  001054  0E00               	movlw	low(0)
+   233  001056  0100               	movlb	0	; () banked
+   234  001058  0100               	movlb	0	; () banked
+   235  00105A  6FDF               	movwf	((?_LCD_Move))&0ffh
+   236  00105C  0100               	movlb	0	; () banked
+   237  00105E  51DE               	movf	(??_main+5+0)&0ffh,w
+   238  001060  ECCA  F00C         	call	_LCD_Move	;wreg free
+   239  001064  0E00               	movlw	low(0)
+   240  001066  0100               	movlb	0	; () banked
+   241  001068  0100               	movlb	0	; () banked
+   242  00106A  6FD9               	movwf	((main@i))&0ffh
+   243  00106C  0E00               	movlw	high(0)
+   244  00106E  0100               	movlb	0	; () banked
+   245  001070  6FDA               	movwf	((main@i+1))&0ffh
+   246  001072  0E14               	movlw	014h
+   247  001074  0100               	movlb	0	; () banked
+   248  001076  0100               	movlb	0	; () banked
+   249  001078  5DD9               	subwf	((main@i))&0ffh,w
+   250  00107A  0E00               	movlw	0
+   251  00107C  0100               	movlb	0	; () banked
+   252  00107E  59DA               	subwfb	((main@i+1))&0ffh,w
+   253  001080  A0D8               	btfss	status,0
+   254  001082  D001               	goto	u721
+   255  001084  D001               	goto	u720
+   256  001086                     u721:
+   257  001086  D001               	goto	l167
+   258  001088                     u720:
+   259  001088  D020               	goto	l168
+   260                           	
+   261  00108A                     l167:		; BSR set to: ?
+   262                           
+   263  00108A  0E01               	movlw	low((_MSG0))
+   264  00108C  0100               	movlb	0	; () banked
+   265  00108E  0100               	movlb	0	; () banked
+   266  001090  25D9               	addwf	((main@i))&0ffh,w
+   267  001092  6EF6               	movwf	tblptrl
+   268  001094  6AF7               	clrf	tblptrh
+   269  001096  0E10               	movlw	high((_MSG0))
+   270  001098  22F7               	addwfc	tblptrh
+   271  00109A  6AF8               	clrf	tblptru
+   272  00109C  0E00               	movlw	low highword(__mediumconst)
+   273  00109E  22F8               	addwfc	tblptru
+   274  0010A0  0008               	tblrd	*
+   275                           	
+   276  0010A2  0100               	movlb	0	; () banked
+   277  0010A4  CFF5 F0F1          	movff	tablat,(?_LCD_Write)
+   278  0010A8  EC72  F00D         	call	_LCD_Write	;wreg free
+   279  0010AC  0100               	movlb	0	; () banked
+   280  0010AE  0100               	movlb	0	; () banked
+   281  0010B0  4BD9               	infsnz	((main@i))&0ffh
+   282  0010B2  2BDA               	incf	((main@i+1))&0ffh
+   283  0010B4  0E14               	movlw	014h
+   284  0010B6  0100               	movlb	0	; () banked
+   285  0010B8  0100               	movlb	0	; () banked
+   286  0010BA  5DD9               	subwf	((main@i))&0ffh,w
+   287  0010BC  0E00               	movlw	0
+   288  0010BE  0100               	movlb	0	; () banked
+   289  0010C0  59DA               	subwfb	((main@i+1))&0ffh,w
+   290  0010C2  A0D8               	btfss	status,0
+   291  0010C4  D001               	goto	u731
+   292  0010C6  D001               	goto	u730
+   293  0010C8                     u731:
+   294  0010C8  D7E0               	goto	l167
+   295  0010CA                     u730:
+   296                           	
+   297  0010CA                     l168:		; BSR set to: ?
+   298                           
+   299                           	line	34
+   300                           ;HW 7-1.c: 34: TRISA = 0xFF;
+   301  0010CA  6892               	setf	((c:3986)),c	;volatile
+   302                           	line	35
+   303                           ;HW 7-1.c: 35: TRISE = 0x0F;
+   304  0010CC  0E0F               	movlw	low(0Fh)
+   305  0010CE  6E96               	movwf	((c:3990)),c	;volatile
+   306                           	line	36
+   307                           ;HW 7-1.c: 36: ADCON2 = 0x85;
+   308  0010D0  0100               	movlb	0	; () banked
+   309  0010D2  6FDD               	movwf	(??_main+4+0)&0ffh
+   310  0010D4  0E85               	movlw	low(085h)
+   311  0010D6  6EC0               	movwf	((c:4032)),c
+   312  0010D8  0100               	movlb	0	; () banked
+   313  0010DA  51DD               	movf	(??_main+4+0)&0ffh,w
+   314                           	line	37
+   315                           ;HW 7-1.c: 37: ADCON1 = 0x07;
+   316  0010DC  0100               	movlb	0	; () banked
+   317  0010DE  6FDD               	movwf	(??_main+4+0)&0ffh
+   318  0010E0  0E07               	movlw	low(07h)
+   319  0010E2  6EC1               	movwf	((c:4033)),c
+   320  0010E4  0100               	movlb	0	; () banked
+   321  0010E6  51DD               	movf	(??_main+4+0)&0ffh,w
+   322                           	line	38
+   323                           ;HW 7-1.c: 38: ADCON0 = 0x01;
+   324  0010E8  0E01               	movlw	low(01h)
+   325  0010EA  6EC2               	movwf	((c:4034)),c	;volatile
+   326                           	line	39
+   327                           ;HW 7-1.c: 39: i = 0;
+   328  0010EC  0E00               	movlw	low(0)
+   329  0010EE  0100               	movlb	0	; () banked
+   330  0010F0  0100               	movlb	0	; () banked
+   331  0010F2  6FD9               	movwf	((main@i))&0ffh
+   332  0010F4  0E00               	movlw	high(0)
+   333  0010F6  0100               	movlb	0	; () banked
+   334  0010F8  6FDA               	movwf	((main@i+1))&0ffh
+   335                           	line	42
+   336                           ;HW 7-1.c: 42: TRISC = TRISC | 0xC0;
+   337  0010FA  5094               	movf	((c:3988)),c,w	;volatile
+   338  0010FC  09C0               	iorlw	low(0C0h)
+   339  0010FE  6E94               	movwf	((c:3988)),c	;volatile
+   340                           	line	43
+   341                           ;HW 7-1.c: 43: TXIE = 0;
+   342  001100  989D               	bcf	c:(31980/8),(31980)&7
+   343                           	line	44
+   344                           ;HW 7-1.c: 44: RCIE = 0;
+   345  001102  9A9D               	bcf	c:(31981/8),(31981)&7
+   346                           	line	45
+   347                           ;HW 7-1.c: 45: BRGH = 0;
+   348  001104  94AC               	bcf	c:(32098/8),(32098)&7
+   349                           	line	46
+   350                           ;HW 7-1.c: 46: BRG16 = 1;
+   351  001106  86B8               	bsf	c:(32195/8),(32195)&7
+   352                           	line	47
+   353                           ;HW 7-1.c: 47: SYNC = 0;
+   354  001108  98AC               	bcf	c:(32100/8),(32100)&7
+   355                           	line	48
+   356                           ;HW 7-1.c: 48: SPBRG = 255;
+   357  00110A  68AF               	setf	((c:4015)),c
+   358                           	line	49
+   359                           ;HW 7-1.c: 49: TXSTA = 0x22;
+   360  00110C  0E22               	movlw	low(022h)
+   361  00110E  6EAC               	movwf	((c:4012)),c	;volatile
+   362                           	line	50
+   363                           ;HW 7-1.c: 50: RCSTA = 0x90;
+   364  001110  0E90               	movlw	low(090h)
+   365  001112  6EAB               	movwf	((c:4011)),c	;volatile
+   366                           	line	53
+   367                           ;HW 7-1.c: 53: while(1) {
+   368                           	
+   369  001114                     l171:		; BSR set to: ?
+   370                           
+   371                           	line	54
+   372                           ;HW 7-1.c: 54: while(!RB0);
+   373  001114  D000               	goto	l173
+   374                           	
+   375  001116                     l173:		; BSR set to: ?
+   376                           
+   377  001116  A081               	btfss	c:(31752/8),(31752)&7	;volatile
+   378  001118  D001               	goto	u741
+   379  00111A  D001               	goto	u740
+   380  00111C                     u741:
+   381  00111C  D7FC               	goto	l173
+   382  00111E                     u740:
+   383                           	
+   384  00111E                     l175:		; BSR set to: ?
+   385                           
+   386                           	line	55
+   387                           ;HW 7-1.c: 55: while(RB0) d20 = d20 + 1;
+   388  00111E  D00D               	goto	l176
+   389                           	
+   390  001120                     l177:		; BSR set to: ?
+   391                           
+   392  001120  0E01               	movlw	low(01h)
+   393  001122  0100               	movlb	0	; () banked
+   394  001124  0100               	movlb	0	; () banked
+   395  001126  25DB               	addwf	((main@d20))&0ffh,w
+   396  001128  0100               	movlb	0	; () banked
+   397                           	
+   398  00112A  0100               	movlb	0	; () banked
+   399  00112C  6FDB               	movwf	((main@d20))&0ffh
+   400  00112E  0E00               	movlw	high(01h)
+   401  001130  0100               	movlb	0	; () banked
+   402  001132  0100               	movlb	0	; () banked
+   403  001134  21DC               	addwfc	((main@d20+1))&0ffh,w
+   404  001136  0100               	movlb	0	; () banked
+   405  001138  6FDC               	movwf	1+((main@d20))&0ffh
+   406                           	
+   407  00113A                     l176:		; BSR set to: ?
+   408                           
+   409  00113A  B081               	btfsc	c:(31752/8),(31752)&7	;volatile
+   410  00113C  D001               	goto	u751
+   411  00113E  D001               	goto	u750
+   412  001140                     u751:
+   413  001140  D7EF               	goto	l177
+   414  001142                     u750:
+   415                           	
+   416  001142                     l178:		; BSR set to: ?
+   417                           
+   418                           	line	56
+   419                           ;HW 7-1.c: 56: d20 = d20 % 20;
+   420  001142  0E14               	movlw	low(014h)
+   421  001144  0100               	movlb	0	; () banked
+   422  001146  0100               	movlb	0	; () banked
+   423  001148  6FE1               	movwf	(0+(?___lwmod+02h))&0ffh
+   424  00114A  0E00               	movlw	high(014h)
+   425  00114C  0100               	movlb	0	; () banked
+   426  00114E  6FE2               	movwf	(1+(?___lwmod+02h))&0ffh
+   427  001150  C0DB  F0DF         	movff	(main@d20),(?___lwmod)
+   428  001154  C0DC  F0E0         	movff	(main@d20+1),(?___lwmod+1)
+   429  001158  EC35  F00C         	call	___lwmod	;wreg free
+   430  00115C  C0DF  F0DB         	movff	0+?___lwmod,(main@d20)
+   431  001160  C0E0  F0DC         	movff	1+?___lwmod,(main@d20+1)
+   432                           	line	57
+   433                           ;HW 7-1.c: 57: d20 = d20 + 1;
+   434  001164  0E01               	movlw	low(01h)
+   435  001166  0100               	movlb	0	; () banked
+   436  001168  0100               	movlb	0	; () banked
+   437  00116A  25DB               	addwf	((main@d20))&0ffh,w
+   438  00116C  0100               	movlb	0	; () banked
+   439                           	
+   440  00116E  0100               	movlb	0	; () banked
+   441  001170  6FDB               	movwf	((main@d20))&0ffh
+   442  001172  0E00               	movlw	high(01h)
+   443  001174  0100               	movlb	0	; () banked
+   444  001176  0100               	movlb	0	; () banked
+   445  001178  21DC               	addwfc	((main@d20+1))&0ffh,w
+   446  00117A  0100               	movlb	0	; () banked
+   447  00117C  6FDC               	movwf	1+((main@d20))&0ffh
+   448                           	line	58
+   449                           ;HW 7-1.c: 58: LCD_Move(1,8); LCD_Out(d20, 2, 0)
+                                 ;
+   450  00117E  0100               	movlb	0	; () banked
+   451  001180  6FDD               	movwf	(??_main+4+0)&0ffh
+   452  001182  0E08               	movlw	low(08h)
+   453  001184  0100               	movlb	0	; () banked
+   454  001186  0100               	movlb	0	; () banked
+   455  001188  6FE0               	movwf	(0+(?_LCD_Move+01h))&0ffh
+   456  00118A  0100               	movlb	0	; () banked
+   457  00118C  51DD               	movf	(??_main+4+0)&0ffh,w
+   458  00118E  0100               	movlb	0	; () banked
+   459  001190  6FDE               	movwf	(??_main+5+0)&0ffh
+   460  001192  0E01               	movlw	low(01h)
+   461  001194  0100               	movlb	0	; () banked
+   462  001196  0100               	movlb	0	; () banked
+   463  001198  6FDF               	movwf	((?_LCD_Move))&0ffh
+   464  00119A  0100               	movlb	0	; () banked
+   465  00119C  51DE               	movf	(??_main+5+0)&0ffh,w
+   466  00119E  ECCA  F00C         	call	_LCD_Move	;wreg free
+   467  0011A2  0100               	movlb	0	; () banked
+   468  0011A4  6FDD               	movwf	(??_main+4+0)&0ffh
+   469  0011A6  0E00               	movlw	low(0)
+   470  0011A8  0100               	movlb	0	; () banked
+   471  0011AA  0100               	movlb	0	; () banked
+   472  0011AC  6FE4               	movwf	(0+(?_LCD_Out+05h))&0ffh
+   473  0011AE  0100               	movlb	0	; () banked
+   474  0011B0  51DD               	movf	(??_main+4+0)&0ffh,w
+   475  0011B2  0100               	movlb	0	; () banked
+   476  0011B4  6FDE               	movwf	(??_main+5+0)&0ffh
+   477  0011B6  0E02               	movlw	low(02h)
+   478  0011B8  0100               	movlb	0	; () banked
+   479  0011BA  0100               	movlb	0	; () banked
+   480  0011BC  6FE3               	movwf	(0+(?_LCD_Out+04h))&0ffh
+   481  0011BE  0100               	movlb	0	; () banked
+   482  0011C0  51DE               	movf	(??_main+5+0)&0ffh,w
+   483  0011C2  0100               	movlb	0	; () banked
+   484  0011C4  0100               	movlb	0	; () banked
+   485  0011C6  C0DB  F0DF         	movff	(main@d20),(?_LCD_Out)
+   486  0011CA  0100               	movlb	0	; () banked
+   487  0011CC  0100               	movlb	0	; () banked
+   488  0011CE  C0DC  F0E0         	movff	(main@d20+1),(?_LCD_Out+1)
+   489  0011D2  0100               	movlb	0	; () banked
+   490  0011D4  0100               	movlb	0	; () banked
+   491  0011D6  6BE1               	clrf	((?_LCD_Out+2))&0ffh
+   492  0011D8  0100               	movlb	0	; () banked
+   493  0011DA  6BE2               	clrf	((?_LCD_Out+3))&0ffh
+   494                           
+   495  0011DC  ECF6  F009         	call	_LCD_Out	;wreg free
+   496                           	line	59
+   497                           ;HW 7-1.c: 59: SCI_Out(d20, 2, 0);
+   498  0011E0  0100               	movlb	0	; () banked
+   499  0011E2  6FDD               	movwf	(??_main+4+0)&0ffh
+   500  0011E4  0E00               	movlw	low(0)
+   501  0011E6  0100               	movlb	0	; () banked
+   502  0011E8  0100               	movlb	0	; () banked
+   503  0011EA  6FE4               	movwf	(0+(?_SCI_Out+05h))&0ffh
+   504  0011EC  0100               	movlb	0	; () banked
+   505  0011EE  51DD               	movf	(??_main+4+0)&0ffh,w
+   506  0011F0  0100               	movlb	0	; () banked
+   507  0011F2  6FDE               	movwf	(??_main+5+0)&0ffh
+   508  0011F4  0E02               	movlw	low(02h)
+   509  0011F6  0100               	movlb	0	; () banked
+   510  0011F8  0100               	movlb	0	; () banked
+   511  0011FA  6FE3               	movwf	(0+(?_SCI_Out+04h))&0ffh
+   512  0011FC  0100               	movlb	0	; () banked
+   513  0011FE  51DE               	movf	(??_main+5+0)&0ffh,w
+   514  001200  0100               	movlb	0	; () banked
+   515  001202  0100               	movlb	0	; () banked
+   516  001204  C0DB  F0DF         	movff	(main@d20),(?_SCI_Out)
+   517  001208  0100               	movlb	0	; () banked
+   518  00120A  0100               	movlb	0	; () banked
+   519  00120C  C0DC  F0E0         	movff	(main@d20+1),(?_SCI_Out+1)
+   520  001210  0100               	movlb	0	; () banked
+   521  001212  0100               	movlb	0	; () banked
+   522  001214  6BE1               	clrf	((?_SCI_Out+2))&0ffh
+   523  001216  0100               	movlb	0	; () banked
+   524  001218  6BE2               	clrf	((?_SCI_Out+3))&0ffh
+   525                           
+   526  00121A  EC7E  F00B         	call	_SCI_Out	;wreg free
+   527                           	line	60
+   528                           ;HW 7-1.c: 60: SCI_CRLF();
+   529  00121E  ECAB  F00D         	call	_SCI_CRLF	;wreg free
+   530                           	line	61
+   531                           	
+   532  001222                     l170:		; BSR set to: ?
+   533                           
+   534                           	line	53
+   535  001222  D778               	goto	l171
+   536                           	global	start
+   537  001224  EF00  F004         	goto	start
+   538                           	opt stack 0
+   539                           GLOBAL __end_of_main
+   540  001228                     	__end_of_main:
+   541                           	FNSIZE	_main,6,0
+   542                           ; =============== function _main ends ==========
+                                 ==
+   543                           
+   544                                   psect   text1,class=CODE,space=0,reloc=2
+   545                           	line	62
+   546                           
+   547                           	opt lm
+   548                           	signat	_main,88
+   549                           	global	___lwmod
+   550                           	global	??___lwmod
+   551                           	global	?___lwmod
+   552                           	file	"C:\Program Files (x86)\HI-TECH Software\P
+                                 ICC-18\PRO\9.63\sources\lwmod.c"
+   553                           	line	5
+   554  000000                     	__size_of___lwmod	equ	__end_of___lwmod-___lwmod
+   555                           	
+   556  00186A                     ___lwmod:		; BSR set to: ?
+   557                           
+   558                           	opt stack 30
+   559                           	line	8
+   560  00186A  0100               	movlb	0	; () banked
+   561  00186C  0100               	movlb	0	; () banked
+   562  00186E  51E2               	movf	((___lwmod@divisor+1))&0ffh,w
+   563  001870  11E1               	iorwf ((___lwmod@divisor))&0ffh,w
+   564                           
+   565  001872  B4D8               	btfsc	status,2
+   566  001874  D001               	goto	u1521
+   567  001876  D001               	goto	u1520
+   568  001878                     u1521:
+   569  001878  D03E               	goto	l498
+   570  00187A                     u1520:
+   571                           	line	9
+   572  00187A  0100               	movlb	0	; () banked
+   573  00187C  6FE4               	movwf	(??___lwmod+1+0)&0ffh
+   574  00187E  0E01               	movlw	low(01h)
+   575  001880  0100               	movlb	0	; () banked
+   576  001882  0100               	movlb	0	; () banked
+   577  001884  6FE3               	movwf	((___lwmod@counter))&0ffh
+   578  001886  0100               	movlb	0	; () banked
+   579  001888  51E4               	movf	(??___lwmod+1+0)&0ffh,w
+   580                           	line	10
+   581  00188A  D009               	goto	l499
+   582                           	
+   583  00188C                     l500:		; BSR set to: ?
+   584                           
+   585                           	line	11
+   586  00188C  0100               	movlb	0	; () banked
+   587  00188E  90D8               	bcf	status,0
+   588  001890  0100               	movlb	0	; () banked
+   589  001892  37E1               	rlcf	((___lwmod@divisor))&0ffh
+   590  001894  0100               	movlb	0	; () banked
+   591  001896  37E2               	rlcf	((___lwmod@divisor+1))&0ffh
+   592                           	line	12
+   593  001898  0100               	movlb	0	; () banked
+   594  00189A  0100               	movlb	0	; () banked
+   595  00189C  2BE3               	incf	((___lwmod@counter))&0ffh
+   596                           	line	13
+   597                           	
+   598  00189E                     l499:		; BSR set to: ?
+   599                           
+   600                           	line	10
+   601  00189E  0100               	movlb	0	; () banked
+   602                           	
+   603  0018A0  0100               	movlb	0	; () banked
+   604  0018A2  AFE2               	btfss	((___lwmod@divisor+1))&0ffh,(15)&7
+   605  0018A4  D001               	goto	u1531
+   606  0018A6  D001               	goto	u1530
+   607  0018A8                     u1531:
+   608  0018A8  D7F1               	goto	l500
+   609  0018AA                     u1530:
+   610                           	
+   611  0018AA                     l501:		; BSR set to: ?
+   612                           
+   613                           	line	14
+   614                           	
+   615  0018AA                     l504:		; BSR set to: ?
+   616                           
+   617                           	line	15
+   618  0018AA  0100               	movlb	0	; () banked
+   619  0018AC  0100               	movlb	0	; () banked
+   620  0018AE  51E1               	movf	((___lwmod@divisor))&0ffh,w
+   621  0018B0  0100               	movlb	0	; () banked
+   622  0018B2  0100               	movlb	0	; () banked
+   623  0018B4  5DDF               	subwf	((___lwmod@dividend))&0ffh,w
+   624  0018B6  0100               	movlb	0	; () banked
+   625  0018B8  0100               	movlb	0	; () banked
+   626  0018BA  51E2               	movf	((___lwmod@divisor+1))&0ffh,w
+   627  0018BC  0100               	movlb	0	; () banked
+   628  0018BE  0100               	movlb	0	; () banked
+   629  0018C0  59E0               	subwfb	((___lwmod@dividend+1))&0ffh,w
+   630  0018C2  A0D8               	btfss	status,0
+   631  0018C4  D001               	goto	u1541
+   632  0018C6  D001               	goto	u1540
+   633  0018C8                     u1541:
+   634  0018C8  D00C               	goto	l505
+   635  0018CA                     u1540:
+   636                           	line	16
+   637  0018CA  0100               	movlb	0	; () banked
+   638  0018CC  0100               	movlb	0	; () banked
+   639  0018CE  51E1               	movf	((___lwmod@divisor))&0ffh,w
+   640  0018D0  0100               	movlb	0	; () banked
+   641  0018D2  0100               	movlb	0	; () banked
+   642  0018D4  5FDF               	subwf	((___lwmod@dividend))&0ffh
+   643  0018D6  0100               	movlb	0	; () banked
+   644  0018D8  0100               	movlb	0	; () banked
+   645  0018DA  51E2               	movf	((___lwmod@divisor+1))&0ffh,w
+   646  0018DC  0100               	movlb	0	; () banked
+   647  0018DE  0100               	movlb	0	; () banked
+   648  0018E0  5BE0               	subwfb	((___lwmod@dividend+1))&0ffh
+   649                           
+   650                           	
+   651  0018E2                     l505:		; BSR set to: ?
+   652                           
+   653                           	line	17
+   654  0018E2  0100               	movlb	0	; () banked
+   655  0018E4  90D8               	bcf	status,0
+   656  0018E6  0100               	movlb	0	; () banked
+   657  0018E8  33E2               	rrcf	((___lwmod@divisor+1))&0ffh
+   658  0018EA  0100               	movlb	0	; () banked
+   659  0018EC  33E1               	rrcf	((___lwmod@divisor))&0ffh
+   660                           	line	18
+   661  0018EE  0100               	movlb	0	; () banked
+   662  0018F0  0100               	movlb	0	; () banked
+   663  0018F2  2FE3               	decfsz	((___lwmod@counter))&0ffh
+   664                           	
+   665  0018F4  D7DA               	goto	l504
+   666                           	
+   667  0018F6                     l503:		; BSR set to: ?
+   668                           
+   669                           	line	19
+   670                           	
+   671  0018F6                     l498:		; BSR set to: ?
+   672                           
+   673                           	line	20
+   674  0018F6  C0DF  F0DF         	movff	(___lwmod@dividend),(?___lwmod)
+   675  0018FA  C0E0  F0E0         	movff	(___lwmod@dividend+1),(?___lwmod+1)
+   676  0018FE  D000               	goto	l497
+   677                           	line	21
+   678  001900                     l497:
+   679                           			; BSR set to: ?
+   680                           
+   681  001900  0012               	return
+   682                           	opt stack 0
+   683                           GLOBAL __end_of___lwmod
+   684  001902                     	__end_of___lwmod:
+   685                           	FNSIZE	___lwmod,2,4
+   686                           ; =============== function ___lwmod ends =======
+                                 =====
+   687                           
+   688                           	signat	___lwmod,8314
+   689                           	global	_LCD_Move
+   690                           	global	??_LCD_Move
+   691                           	global	?_LCD_Move
+   692                                   psect   text2,class=CODE,space=0,reloc=2
+   693                           
+   694                           	opt lm
+   695                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+   696                           	line	54
+   697  000000                     	__size_of_LCD_Move	equ	__end_of_LCD_Move-_LCD_M
+                                 ove
+   698                           ;lcd_portd.c: 53: void LCD_Move(unsigned char Ro
+                                 w, unsigned char Col)
+   699                           ;lcd_portd.c: 54: {
+   700                           	
+   701  001994                     _LCD_Move:		; BSR set to: ?
+   702                           
+   703                           	opt stack 30
+   704                           	line	55
+   705                           ;lcd_portd.c: 55: if (Row == 0) LCD_Inst(0x80 + 
+                                 Col);
+   706  001994  0100               	movlb	0	; () banked
+   707  001996  0100               	movlb	0	; () banked
+   708  001998  67DF               	tstfsz	((LCD_Move@Row))&0ffh
+   709  00199A  D001               	goto	u511
+   710  00199C  D001               	goto	u510
+   711  00199E                     u511:
+   712  00199E  D009               	goto	l124
+   713  0019A0                     u510:
+   714  0019A0  0100               	movlb	0	; () banked
+   715  0019A2  0100               	movlb	0	; () banked
+   716  0019A4  51E0               	movf	((LCD_Move@Col))&0ffh,w
+   717  0019A6  0F80               	addlw	low(080h)
+   718  0019A8  0100               	movlb	0	; () banked
+   719  0019AA  0100               	movlb	0	; () banked
+   720  0019AC  6FE1               	movwf	((?_LCD_Inst))&0ffh
+   721  0019AE  EC4B  F00D         	call	_LCD_Inst	;wreg free
+   722                           	
+   723  0019B2                     l124:		; BSR set to: ?
+   724                           
+   725                           	line	56
+   726                           ;lcd_portd.c: 56: if (Row == 1) LCD_Inst(0xC0 + 
+                                 Col);
+   727  0019B2  0100               	movlb	0	; () banked
+   728  0019B4  0100               	movlb	0	; () banked
+   729  0019B6  05DF               	decf	((LCD_Move@Row))&0ffh,w
+   730                           
+   731  0019B8  A4D8               	btfss	status,2
+   732  0019BA  D001               	goto	u521
+   733  0019BC  D001               	goto	u520
+   734  0019BE                     u521:
+   735  0019BE  D009               	goto	l125
+   736  0019C0                     u520:
+   737  0019C0  0100               	movlb	0	; () banked
+   738  0019C2  0100               	movlb	0	; () banked
+   739  0019C4  51E0               	movf	((LCD_Move@Col))&0ffh,w
+   740  0019C6  0FC0               	addlw	low(0C0h)
+   741  0019C8  0100               	movlb	0	; () banked
+   742  0019CA  0100               	movlb	0	; () banked
+   743  0019CC  6FE1               	movwf	((?_LCD_Inst))&0ffh
+   744  0019CE  EC4B  F00D         	call	_LCD_Inst	;wreg free
+   745                           	
+   746  0019D2                     l125:		; BSR set to: ?
+   747                           
+   748                           	line	57
+   749                           ;lcd_portd.c: 57: if (Row == 2) LCD_Inst(0x94 + 
+                                 Col);
+   750  0019D2  0100               	movlb	0	; () banked
+   751  0019D4  0100               	movlb	0	; () banked
+   752  0019D6  51DF               	movf	((LCD_Move@Row))&0ffh,w
+   753  0019D8  0A02               	xorlw	2
+   754                           
+   755  0019DA  A4D8               	btfss	status,2
+   756  0019DC  D001               	goto	u531
+   757  0019DE  D001               	goto	u530
+   758  0019E0                     u531:
+   759  0019E0  D009               	goto	l126
+   760  0019E2                     u530:
+   761  0019E2  0100               	movlb	0	; () banked
+   762  0019E4  0100               	movlb	0	; () banked
+   763  0019E6  51E0               	movf	((LCD_Move@Col))&0ffh,w
+   764  0019E8  0F94               	addlw	low(094h)
+   765  0019EA  0100               	movlb	0	; () banked
+   766  0019EC  0100               	movlb	0	; () banked
+   767  0019EE  6FE1               	movwf	((?_LCD_Inst))&0ffh
+   768  0019F0  EC4B  F00D         	call	_LCD_Inst	;wreg free
+   769                           	
+   770  0019F4                     l126:		; BSR set to: ?
+   771                           
+   772                           	line	58
+   773                           ;lcd_portd.c: 58: if (Row == 3) LCD_Inst(0xD4 + 
+                                 Col);
+   774  0019F4  0100               	movlb	0	; () banked
+   775  0019F6  0100               	movlb	0	; () banked
+   776  0019F8  51DF               	movf	((LCD_Move@Row))&0ffh,w
+   777  0019FA  0A03               	xorlw	3
+   778                           
+   779  0019FC  A4D8               	btfss	status,2
+   780  0019FE  D001               	goto	u541
+   781  001A00  D001               	goto	u540
+   782  001A02                     u541:
+   783  001A02  D009               	goto	l127
+   784  001A04                     u540:
+   785  001A04  0100               	movlb	0	; () banked
+   786  001A06  0100               	movlb	0	; () banked
+   787  001A08  51E0               	movf	((LCD_Move@Col))&0ffh,w
+   788  001A0A  0FD4               	addlw	low(0D4h)
+   789  001A0C  0100               	movlb	0	; () banked
+   790  001A0E  0100               	movlb	0	; () banked
+   791  001A10  6FE1               	movwf	((?_LCD_Inst))&0ffh
+   792  001A12  EC4B  F00D         	call	_LCD_Inst	;wreg free
+   793                           	
+   794  001A16                     l127:		; BSR set to: ?
+   795                           
+   796                           	line	59
+   797                           ;lcd_portd.c: 59: }
+   798  001A16                     l123:
+   799                           			; BSR set to: ?
+   800                           
+   801  001A16  0012               	return
+   802                           	opt stack 0
+   803                           GLOBAL __end_of_LCD_Move
+   804  001A18                     	__end_of_LCD_Move:
+   805                           	FNSIZE	_LCD_Move,0,2
+   806                           ; =============== function _LCD_Move ends ======
+                                 ======
+   807                           
+   808                           	signat	_LCD_Move,8312
+   809                           	global	_LCD_Out
+   810                           	global	??_LCD_Out
+   811                           	global	?_LCD_Out
+   812                                   psect   text3,class=CODE,space=0,reloc=2
+   813                           
+   814                           	opt lm
+   815                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+   816                           	line	87
+   817  000000                     	__size_of_LCD_Out	equ	__end_of_LCD_Out-_LCD_Out
+   818                           ;lcd_portd.c: 86: void LCD_Out(long int DATA, un
+                                 signed char D, unsigned char N)
+   819                           ;lcd_portd.c: 87: {
+   820                           	
+   821  0013EC                     _LCD_Out:		; BSR set to: ?
+   822                           
+   823                           	opt stack 30
+   824                           	line	90
+   825                           ;lcd_portd.c: 88: unsigned char A[10], i;
+   826                           ;lcd_portd.c: 90: if(DATA < 0) {
+   827  0013EC  0100               	movlb	0	; () banked
+   828  0013EE  0100               	movlb	0	; () banked
+   829  0013F0  AFE2               	btfss	((LCD_Out@DATA+3))&0ffh,7
+   830  0013F2  D001               	goto	u551
+   831  0013F4  D001               	goto	u550
+   832  0013F6                     u551:
+   833  0013F6  D01B               	goto	l131
+   834  0013F8                     u550:
+   835                           	line	91
+   836                           ;lcd_portd.c: 91: LCD_Write('-');
+   837  0013F8  0100               	movlb	0	; () banked
+   838  0013FA  6FF0               	movwf	(??_LCD_Out+11+0)&0ffh
+   839  0013FC  0E2D               	movlw	low(02Dh)
+   840  0013FE  0100               	movlb	0	; () banked
+   841  001400  0100               	movlb	0	; () banked
+   842  001402  6FF1               	movwf	((?_LCD_Write))&0ffh
+   843  001404  0100               	movlb	0	; () banked
+   844  001406  51F0               	movf	(??_LCD_Out+11+0)&0ffh,w
+   845  001408  EC72  F00D         	call	_LCD_Write	;wreg free
+   846                           	line	92
+   847                           ;lcd_portd.c: 92: DATA = -DATA;
+   848  00140C  0100               	movlb	0	; () banked
+   849  00140E  0100               	movlb	0	; () banked
+   850  001410  1FE2               	comf	((LCD_Out@DATA+3))&0ffh
+   851  001412  0100               	movlb	0	; () banked
+   852  001414  1FE1               	comf	((LCD_Out@DATA+2))&0ffh
+   853+ 001416  0100               	movlb	0	; () banked
+   854+ 001418  1FE0               	comf	((LCD_Out@DATA+1))&0ffh
+   855  00141A  0100               	movlb	0	; () banked
+   856  00141C  6DDF               	negf	((LCD_Out@DATA))&0ffh
+   857  00141E  0E00               	movlw	0
+   858  001420  0100               	movlb	0	; () banked
+   859  001422  23E0               	addwfc	((LCD_Out@DATA+1))&0ffh
+   860  001424  0100               	movlb	0	; () banked
+   861  001426  23E1               	addwfc	((LCD_Out@DATA+2))&0ffh
+   862  001428  0100               	movlb	0	; () banked
+   863  00142A  23E2               	addwfc	((LCD_Out@DATA+3))&0ffh
+   864                           	line	93
+   865                           ;lcd_portd.c: 93: }
+   866  00142C  D00A               	goto	l132
+   867                           	line	94
+   868                           	
+   869  00142E                     l131:		; BSR set to: ?
+   870                           
+   871                           ;lcd_portd.c: 94: else LCD_Write(' ');
+   872  00142E  0100               	movlb	0	; () banked
+   873  001430  6FF0               	movwf	(??_LCD_Out+11+0)&0ffh
+   874  001432  0E20               	movlw	low(020h)
+   875  001434  0100               	movlb	0	; () banked
+   876  001436  0100               	movlb	0	; () banked
+   877  001438  6FF1               	movwf	((?_LCD_Write))&0ffh
+   878  00143A  0100               	movlb	0	; () banked
+   879  00143C  51F0               	movf	(??_LCD_Out+11+0)&0ffh,w
+   880  00143E  EC72  F00D         	call	_LCD_Write	;wreg free
+   881                           	
+   882  001442                     l132:		; BSR set to: ?
+   883                           
+   884                           	line	95
+   885                           ;lcd_portd.c: 95: for (i=0; i<10; i++) {
+   886  001442  0100               	movlb	0	; () banked
+   887  001444  6FF0               	movwf	(??_LCD_Out+11+0)&0ffh
+   888  001446  0E00               	movlw	low(0)
+   889  001448  0100               	movlb	0	; () banked
+   890  00144A  0100               	movlb	0	; () banked
+   891  00144C  6FE5               	movwf	((LCD_Out@i))&0ffh
+   892  00144E  0100               	movlb	0	; () banked
+   893  001450  51F0               	movf	(??_LCD_Out+11+0)&0ffh,w
+   894  001452  0E09               	movlw	(0Ah-1)
+   895  001454  0100               	movlb	0	; () banked
+   896  001456  0100               	movlb	0	; () banked
+   897  001458  65E5               	cpfsgt	((LCD_Out@i))&0ffh
+   898  00145A  D001               	goto	u561
+   899  00145C  D001               	goto	u560
+   900  00145E                     u561:
+   901  00145E  D001               	goto	l133
+   902  001460                     u560:
+   903  001460  D04E               	goto	l134
+   904                           	
+   905  001462                     l133:		; BSR set to: ?
+   906                           
+   907                           	line	96
+   908                           ;lcd_portd.c: 96: A[i] = DATA % 10;
+   909  001462  0100               	movlb	0	; () banked
+   910  001464  0EE6               	movlw	low(LCD_Out@A)
+   911  001466  0100               	movlb	0	; () banked
+   912  001468  0100               	movlb	0	; () banked
+   913  00146A  25E5               	addwf	((LCD_Out@i))&0ffh,w
+   914  00146C  6EE9               	movwf	c:fsr0l
+   915  00146E  6AEA               	clrf	1+c:fsr0l
+   916  001470  0100               	movlb	0	; () banked
+   917  001472  0E00               	movlw	high(LCD_Out@A)
+   918  001474  22EA               	addwfc	1+c:fsr0l
+   919  001476  0E0A               	movlw	low(0Ah)
+   920  001478  0100               	movlb	0	; () banked
+   921  00147A  0100               	movlb	0	; () banked
+   922  00147C  6FF5               	movwf	(0+(?___almod+04h))&0ffh
+   923  00147E  0E00               	movlw	high(0Ah)
+   924  001480  0100               	movlb	0	; () banked
+   925  001482  6FF6               	movwf	(1+(?___almod+04h))&0ffh
+   926  001484  0E00               	movlw	low highword(0Ah)
+   927  001486  0100               	movlb	0	; () banked
+   928  001488  6FF7               	movwf	(2+(?___almod+04h))&0ffh
+   929  00148A  0E00               	movlw	high highword(0Ah)
+   930  00148C  0100               	movlb	0	; () banked
+   931  00148E  6FF8               	movwf	(3+(?___almod+04h))&0ffh
+   932  001490  C0DF  F0F1         	movff	(LCD_Out@DATA),(?___almod)
+   933  001494  C0E0  F0F2         	movff	(LCD_Out@DATA+1),(?___almod+1)
+   934  001498  C0E1  F0F3         	movff	(LCD_Out@DATA+2),(?___almod+2)
+   935  00149C  C0E2  F0F4         	movff	(LCD_Out@DATA+3),(?___almod+3)
+   936  0014A0  ECBA  F00A         	call	___almod	;wreg free
+   937  0014A4  0100               	movlb	0	; () banked
+   938  0014A6  0100               	movlb	0	; () banked
+   939  0014A8  51F1               	movf	(0+?___almod)&0ffh,w
+   940  0014AA  6EEF               	movwf	indf0
+   941                           
+   942                           	line	97
+   943                           ;lcd_portd.c: 97: DATA = DATA / 10;
+   944  0014AC  0E0A               	movlw	low(0Ah)
+   945  0014AE  0100               	movlb	0	; () banked
+   946  0014B0  0100               	movlb	0	; () banked
+   947  0014B2  6FF5               	movwf	(0+(?___aldiv+04h))&0ffh
+   948  0014B4  0E00               	movlw	high(0Ah)
+   949  0014B6  0100               	movlb	0	; () banked
+   950  0014B8  6FF6               	movwf	(1+(?___aldiv+04h))&0ffh
+   951  0014BA  0E00               	movlw	low highword(0Ah)
+   952  0014BC  0100               	movlb	0	; () banked
+   953  0014BE  6FF7               	movwf	(2+(?___aldiv+04h))&0ffh
+   954  0014C0  0E00               	movlw	high highword(0Ah)
+   955  0014C2  0100               	movlb	0	; () banked
+   956  0014C4  6FF8               	movwf	(3+(?___aldiv+04h))&0ffh
+   957  0014C6  C0DF  F0F1         	movff	(LCD_Out@DATA),(?___aldiv)
+   958  0014CA  C0E0  F0F2         	movff	(LCD_Out@DATA+1),(?___aldiv+1)
+   959  0014CE  C0E1  F0F3         	movff	(LCD_Out@DATA+2),(?___aldiv+2)
+   960  0014D2  C0E2  F0F4         	movff	(LCD_Out@DATA+3),(?___aldiv+3)
+   961  0014D6  EC14  F009         	call	___aldiv	;wreg free
+   962  0014DA  C0F1  F0DF         	movff	0+?___aldiv,(LCD_Out@DATA)
+   963  0014DE  C0F2  F0E0         	movff	1+?___aldiv,(LCD_Out@DATA+1)
+   964  0014E2  C0F3  F0E1         	movff	2+?___aldiv,(LCD_Out@DATA+2)
+   965  0014E6  C0F4  F0E2         	movff	3+?___aldiv,(LCD_Out@DATA+3)
+   966                           	line	95
+   967  0014EA  0100               	movlb	0	; () banked
+   968  0014EC  0100               	movlb	0	; () banked
+   969  0014EE  2BE5               	incf	((LCD_Out@i))&0ffh
+   970  0014F0  0E09               	movlw	(0Ah-1)
+   971  0014F2  0100               	movlb	0	; () banked
+   972  0014F4  0100               	movlb	0	; () banked
+   973  0014F6  65E5               	cpfsgt	((LCD_Out@i))&0ffh
+   974  0014F8  D001               	goto	u571
+   975  0014FA  D001               	goto	u570
+   976  0014FC                     u571:
+   977  0014FC  D7B2               	goto	l133
+   978  0014FE                     u570:
+   979                           	
+   980  0014FE                     l134:		; BSR set to: ?
+   981                           
+   982                           	line	99
+   983                           ;lcd_portd.c: 98: }
+   984                           ;lcd_portd.c: 99: for (i=D; i>0; i--) {
+   985  0014FE  C0E3  F0E5         	movff	(LCD_Out@D),(LCD_Out@i)
+   986  001502  0100               	movlb	0	; () banked
+   987  001504  0100               	movlb	0	; () banked
+   988  001506  67E5               	tstfsz	((LCD_Out@i))&0ffh
+   989  001508  D001               	goto	u581
+   990  00150A  D001               	goto	u580
+   991  00150C                     u581:
+   992  00150C  D001               	goto	l136
+   993  00150E                     u580:
+   994  00150E  D031               	goto	l137
+   995                           	
+   996  001510                     l136:		; BSR set to: ?
+   997                           
+   998                           	line	100
+   999                           ;lcd_portd.c: 100: if (i == N) LCD_Write('.');
+  1000  001510  0100               	movlb	0	; () banked
+  1001  001512  0100               	movlb	0	; () banked
+  1002  001514  51E4               	movf	((LCD_Out@N))&0ffh,w
+  1003  001516  0100               	movlb	0	; () banked
+  1004  001518  0100               	movlb	0	; () banked
+  1005  00151A  63E5               	cpfseq	((LCD_Out@i))&0ffh
+  1006  00151C  D001               	goto	u591
+  1007  00151E  D001               	goto	u590
+  1008  001520                     u591:
+  1009  001520  D00A               	goto	l139
+  1010  001522                     u590:
+  1011  001522  0100               	movlb	0	; () banked
+  1012  001524  6FF0               	movwf	(??_LCD_Out+11+0)&0ffh
+  1013  001526  0E2E               	movlw	low(02Eh)
+  1014  001528  0100               	movlb	0	; () banked
+  1015  00152A  0100               	movlb	0	; () banked
+  1016  00152C  6FF1               	movwf	((?_LCD_Write))&0ffh
+  1017  00152E  0100               	movlb	0	; () banked
+  1018  001530  51F0               	movf	(??_LCD_Out+11+0)&0ffh,w
+  1019  001532  EC72  F00D         	call	_LCD_Write	;wreg free
+  1020                           	
+  1021  001536                     l139:		; BSR set to: ?
+  1022                           
+  1023                           	line	101
+  1024                           ;lcd_portd.c: 101: LCD_Write(A[i-1] + '0');
+  1025  001536  C0E5  F0F0         	movff	(LCD_Out@i),??_LCD_Out+11+0
+  1026  00153A  0EFF               	movlw	-1
+  1027  00153C  0100               	movlb	0	; () banked
+  1028  00153E  27F0               	addwf	(??_LCD_Out+11+0)&0ffh
+  1029  001540  0100               	movlb	0	; () banked
+  1030  001542  0EE6               	movlw	low(LCD_Out@A)
+  1031  001544  0100               	movlb	0	; () banked
+  1032  001546  25F0               	addwf	(??_LCD_Out+11+0)&0ffh,w
+  1033  001548  6EE9               	movwf	c:fsr0l
+  1034  00154A  6AEA               	clrf	1+c:fsr0l
+  1035  00154C  0100               	movlb	0	; () banked
+  1036  00154E  0E00               	movlw	high(LCD_Out@A)
+  1037  001550  22EA               	addwfc	1+c:fsr0l
+  1038  001552  50EF               	movf	indf0,w
+  1039  001554  0F30               	addlw	low(030h)
+  1040  001556  0100               	movlb	0	; () banked
+  1041  001558  0100               	movlb	0	; () banked
+  1042  00155A  6FF1               	movwf	((?_LCD_Write))&0ffh
+  1043  00155C  EC72  F00D         	call	_LCD_Write	;wreg free
+  1044                           	line	99
+  1045  001560  0100               	movlb	0	; () banked
+  1046  001562  0100               	movlb	0	; () banked
+  1047  001564  07E5               	decf	((LCD_Out@i))&0ffh
+  1048  001566  0100               	movlb	0	; () banked
+  1049  001568  0100               	movlb	0	; () banked
+  1050  00156A  67E5               	tstfsz	((LCD_Out@i))&0ffh
+  1051  00156C  D001               	goto	u601
+  1052  00156E  D001               	goto	u600
+  1053  001570                     u601:
+  1054  001570  D7CF               	goto	l136
+  1055  001572                     u600:
+  1056                           	
+  1057  001572                     l137:		; BSR set to: ?
+  1058                           
+  1059                           	line	103
+  1060                           ;lcd_portd.c: 102: }
+  1061                           ;lcd_portd.c: 103: }
+  1062  001572                     l130:
+  1063                           			; BSR set to: ?
+  1064                           
+  1065  001572  0012               	return
+  1066                           	opt stack 0
+  1067                           GLOBAL __end_of_LCD_Out
+  1068  001574                     	__end_of_LCD_Out:
+  1069                           	FNSIZE	_LCD_Out,12,6
+  1070                           ; =============== function _LCD_Out ends =======
+                                 =====
+  1071                           
+  1072                           	signat	_LCD_Out,12408
+  1073                           	global	_SCI_CRLF
+  1074                           	global	??_SCI_CRLF
+  1075                           	global	?_SCI_CRLF
+  1076                                   psect   text4,class=CODE,space=0,reloc=2
+  1077                           
+  1078                           	opt lm
+  1079                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+  1080                           	line	127
+  1081  000000                     	__size_of_SCI_CRLF	equ	__end_of_SCI_CRLF-_SCI_C
+                                 RLF
+  1082                           ;lcd_portd.c: 126: void SCI_CRLF(void)
+  1083                           ;lcd_portd.c: 127: {
+  1084                           	
+  1085  001B56                     _SCI_CRLF:		; BSR set to: ?
+  1086                           
+  1087                           	opt stack 30
+  1088                           	line	128
+  1089                           ;lcd_portd.c: 128: while(!TRMT); TXREG = 13;
+  1090  001B56  D000               	goto	l160
+  1091                           	
+  1092  001B58                     l160:		; BSR set to: ?
+  1093                           
+  1094  001B58  A2AC               	btfss	c:(32097/8),(32097)&7	;volatile
+  1095  001B5A  D001               	goto	u701
+  1096  001B5C  D001               	goto	u700
+  1097  001B5E                     u701:
+  1098  001B5E  D7FC               	goto	l160
+  1099  001B60                     u700:
+  1100                           	
+  1101  001B60                     l162:		; BSR set to: ?
+  1102                           
+  1103  001B60  0E0D               	movlw	low(0Dh)
+  1104  001B62  6EAD               	movwf	((c:4013)),c	;volatile
+  1105                           	line	129
+  1106                           ;lcd_portd.c: 129: while(!TRMT); TXREG = 10;
+  1107  001B64  D000               	goto	l163
+  1108                           	
+  1109  001B66                     l163:		; BSR set to: ?
+  1110                           
+  1111  001B66  A2AC               	btfss	c:(32097/8),(32097)&7	;volatile
+  1112  001B68  D001               	goto	u711
+  1113  001B6A  D001               	goto	u710
+  1114  001B6C                     u711:
+  1115  001B6C  D7FC               	goto	l163
+  1116  001B6E                     u710:
+  1117                           	
+  1118  001B6E                     l165:		; BSR set to: ?
+  1119                           
+  1120  001B6E  0E0A               	movlw	low(0Ah)
+  1121  001B70  6EAD               	movwf	((c:4013)),c	;volatile
+  1122                           	line	130
+  1123                           ;lcd_portd.c: 130: }
+  1124  001B72                     l159:
+  1125                           			; BSR set to: ?
+  1126                           
+  1127  001B72  0012               	return
+  1128                           	opt stack 0
+  1129                           GLOBAL __end_of_SCI_CRLF
+  1130  001B74                     	__end_of_SCI_CRLF:
+  1131                           	FNSIZE	_SCI_CRLF,0,0
+  1132                           ; =============== function _SCI_CRLF ends ======
+                                 ======
+  1133                           
+  1134                           	signat	_SCI_CRLF,88
+  1135                           	global	_SCI_Out
+  1136                           	global	??_SCI_Out
+  1137                           	global	?_SCI_Out
+  1138                                   psect   text5,class=CODE,space=0,reloc=2
+  1139                           
+  1140                           	opt lm
+  1141                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+  1142                           	line	106
+  1143  000000                     	__size_of_SCI_Out	equ	__end_of_SCI_Out-_SCI_Out
+  1144                           ;lcd_portd.c: 105: void SCI_Out(long int DATA, u
+                                 nsigned char D, unsigned char N)
+  1145                           ;lcd_portd.c: 106: {
+  1146                           	
+  1147  0016FC                     _SCI_Out:		; BSR set to: ?
+  1148                           
+  1149                           	opt stack 30
+  1150                           	line	109
+  1151                           ;lcd_portd.c: 107: unsigned char A[10], i;
+  1152                           ;lcd_portd.c: 109: while(!TRMT);
+  1153  0016FC  D000               	goto	l141
+  1154                           	
+  1155  0016FE                     l141:		; BSR set to: ?
+  1156                           
+  1157  0016FE  A2AC               	btfss	c:(32097/8),(32097)&7	;volatile
+  1158  001700  D001               	goto	u611
+  1159  001702  D001               	goto	u610
+  1160  001704                     u611:
+  1161  001704  D7FC               	goto	l141
+  1162  001706                     u610:
+  1163                           	
+  1164  001706                     l143:		; BSR set to: ?
+  1165                           
+  1166                           	line	110
+  1167                           ;lcd_portd.c: 110: if(DATA < 0) {
+  1168  001706  0100               	movlb	0	; () banked
+  1169  001708  0100               	movlb	0	; () banked
+  1170  00170A  AFE2               	btfss	((SCI_Out@DATA+3))&0ffh,7
+  1171  00170C  D001               	goto	u621
+  1172  00170E  D001               	goto	u620
+  1173  001710                     u621:
+  1174  001710  D013               	goto	l144
+  1175  001712                     u620:
+  1176                           	line	111
+  1177                           ;lcd_portd.c: 111: TXREG = '-';
+  1178  001712  0E2D               	movlw	low(02Dh)
+  1179  001714  6EAD               	movwf	((c:4013)),c	;volatile
+  1180                           	line	112
+  1181                           ;lcd_portd.c: 112: DATA = -DATA;
+  1182  001716  0100               	movlb	0	; () banked
+  1183  001718  0100               	movlb	0	; () banked
+  1184  00171A  1FE2               	comf	((SCI_Out@DATA+3))&0ffh
+  1185  00171C  0100               	movlb	0	; () banked
+  1186  00171E  1FE1               	comf	((SCI_Out@DATA+2))&0ffh
+  1187  001720  0100               	movlb	0	; () banked
+  1188  001722  1FE0               	comf	((SCI_Out@DATA+1))&0ffh
+  1189  001724  0100               	movlb	0	; () banked
+  1190  001726  6DDF               	negf	((SCI_Out@DATA))&0ffh
+  1191  001728  0E00               	movlw	0
+  1192  00172A  0100               	movlb	0	; () banked
+  1193  00172C  23E0               	addwfc	((SCI_Out@DATA+1))&0ffh
+  1194  00172E  0100               	movlb	0	; () banked
+  1195  001730  23E1               	addwfc	((SCI_Out@DATA+2))&0ffh
+  1196  001732  0100               	movlb	0	; () banked
+  1197  001734  23E2               	addwfc	((SCI_Out@DATA+3))&0ffh
+  1198                           	line	113
+  1199                           ;lcd_portd.c: 113: }
+  1200  001736  D002               	goto	l145
+  1201                           	line	114
+  1202                           	
+  1203  001738                     l144:		; BSR set to: ?
+  1204                           
+  1205                           ;lcd_portd.c: 114: else TXREG = ' ';
+  1206  001738  0E20               	movlw	low(020h)
+  1207  00173A  6EAD               	movwf	((c:4013)),c	;volatile
+  1208                           	
+  1209  00173C                     l145:		; BSR set to: ?
+  1210                           
+  1211                           	line	115
+  1212                           ;lcd_portd.c: 115: for (i=0; i<10; i++) {
+  1213  00173C  0100               	movlb	0	; () banked
+  1214  00173E  6FF0               	movwf	(??_SCI_Out+11+0)&0ffh
+  1215  001740  0E00               	movlw	low(0)
+  1216  001742  0100               	movlb	0	; () banked
+  1217  001744  0100               	movlb	0	; () banked
+  1218  001746  6FE5               	movwf	((SCI_Out@i))&0ffh
+  1219  001748  0100               	movlb	0	; () banked
+  1220  00174A  51F0               	movf	(??_SCI_Out+11+0)&0ffh,w
+  1221  00174C  0E09               	movlw	(0Ah-1)
+  1222  00174E  0100               	movlb	0	; () banked
+  1223  001750  0100               	movlb	0	; () banked
+  1224  001752  65E5               	cpfsgt	((SCI_Out@i))&0ffh
+  1225  001754  D001               	goto	u631
+  1226  001756  D001               	goto	u630
+  1227  001758                     u631:
+  1228  001758  D001               	goto	l146
+  1229  00175A                     u630:
+  1230  00175A  D04E               	goto	l147
+  1231                           	
+  1232  00175C                     l146:		; BSR set to: ?
+  1233                           
+  1234                           	line	116
+  1235                           ;lcd_portd.c: 116: A[i] = DATA % 10;
+  1236  00175C  0100               	movlb	0	; () banked
+  1237  00175E  0EE6               	movlw	low(SCI_Out@A)
+  1238  001760  0100               	movlb	0	; () banked
+  1239  001762  0100               	movlb	0	; () banked
+  1240  001764  25E5               	addwf	((SCI_Out@i))&0ffh,w
+  1241  001766  6EE9               	movwf	c:fsr0l
+  1242  001768  6AEA               	clrf	1+c:fsr0l
+  1243  00176A  0100               	movlb	0	; () banked
+  1244  00176C  0E00               	movlw	high(SCI_Out@A)
+  1245  00176E  22EA               	addwfc	1+c:fsr0l
+  1246  001770  0E0A               	movlw	low(0Ah)
+  1247  001772  0100               	movlb	0	; () banked
+  1248  001774  0100               	movlb	0	; () banked
+  1249  001776  6FF5               	movwf	(0+(?___almod+04h))&0ffh
+  1250  001778  0E00               	movlw	high(0Ah)
+  1251  00177A  0100               	movlb	0	; () banked
+  1252  00177C  6FF6               	movwf	(1+(?___almod+04h))&0ffh
+  1253  00177E  0E00               	movlw	low highword(0Ah)
+  1254  001780  0100               	movlb	0	; () banked
+  1255  001782  6FF7               	movwf	(2+(?___almod+04h))&0ffh
+  1256  001784  0E00               	movlw	high highword(0Ah)
+  1257  001786  0100               	movlb	0	; () banked
+  1258  001788  6FF8               	movwf	(3+(?___almod+04h))&0ffh
+  1259  00178A  C0DF  F0F1         	movff	(SCI_Out@DATA),(?___almod)
+  1260  00178E  C0E0  F0F2         	movff	(SCI_Out@DATA+1),(?___almod+1)
+  1261  001792  C0E1  F0F3         	movff	(SCI_Out@DATA+2),(?___almod+2)
+  1262  001796  C0E2  F0F4         	movff	(SCI_Out@DATA+3),(?___almod+3)
+  1263  00179A  ECBA  F00A         	call	___almod	;wreg free
+  1264  00179E  0100               	movlb	0	; () banked
+  1265  0017A0  0100               	movlb	0	; () banked
+  1266  0017A2  51F1               	movf	(0+?___almod)&0ffh,w
+  1267  0017A4  6EEF               	movwf	indf0
+  1268                           
+  1269                           	line	117
+  1270                           ;lcd_portd.c: 117: DATA = DATA / 10;
+  1271  0017A6  0E0A               	movlw	low(0Ah)
+  1272  0017A8  0100               	movlb	0	; () banked
+  1273  0017AA  0100               	movlb	0	; () banked
+  1274  0017AC  6FF5               	movwf	(0+(?___aldiv+04h))&0ffh
+  1275  0017AE  0E00               	movlw	high(0Ah)
+  1276  0017B0  0100               	movlb	0	; () banked
+  1277  0017B2  6FF6               	movwf	(1+(?___aldiv+04h))&0ffh
+  1278  0017B4  0E00               	movlw	low highword(0Ah)
+  1279  0017B6  0100               	movlb	0	; () banked
+  1280  0017B8  6FF7               	movwf	(2+(?___aldiv+04h))&0ffh
+  1281  0017BA  0E00               	movlw	high highword(0Ah)
+  1282  0017BC  0100               	movlb	0	; () banked
+  1283  0017BE  6FF8               	movwf	(3+(?___aldiv+04h))&0ffh
+  1284  0017C0  C0DF  F0F1         	movff	(SCI_Out@DATA),(?___aldiv)
+  1285  0017C4  C0E0  F0F2         	movff	(SCI_Out@DATA+1),(?___aldiv+1)
+  1286  0017C8  C0E1  F0F3         	movff	(SCI_Out@DATA+2),(?___aldiv+2)
+  1287  0017CC  C0E2  F0F4         	movff	(SCI_Out@DATA+3),(?___aldiv+3)
+  1288  0017D0  EC14  F009         	call	___aldiv	;wreg free
+  1289  0017D4  C0F1  F0DF         	movff	0+?___aldiv,(SCI_Out@DATA)
+  1290  0017D8  C0F2  F0E0         	movff	1+?___aldiv,(SCI_Out@DATA+1)
+  1291  0017DC  C0F3  F0E1         	movff	2+?___aldiv,(SCI_Out@DATA+2)
+  1292  0017E0  C0F4  F0E2         	movff	3+?___aldiv,(SCI_Out@DATA+3)
+  1293                           	line	115
+  1294  0017E4  0100               	movlb	0	; () banked
+  1295  0017E6  0100               	movlb	0	; () banked
+  1296  0017E8  2BE5               	incf	((SCI_Out@i))&0ffh
+  1297  0017EA  0E09               	movlw	(0Ah-1)
+  1298  0017EC  0100               	movlb	0	; () banked
+  1299  0017EE  0100               	movlb	0	; () banked
+  1300  0017F0  65E5               	cpfsgt	((SCI_Out@i))&0ffh
+  1301  0017F2  D001               	goto	u641
+  1302  0017F4  D001               	goto	u640
+  1303  0017F6                     u641:
+  1304  0017F6  D7B2               	goto	l146
+  1305  0017F8                     u640:
+  1306                           	
+  1307  0017F8                     l147:		; BSR set to: ?
+  1308                           
+  1309                           	line	119
+  1310                           ;lcd_portd.c: 118: }
+  1311                           ;lcd_portd.c: 119: for (i=D; i>0; i--) {
+  1312  0017F8  C0E3  F0E5         	movff	(SCI_Out@D),(SCI_Out@i)
+  1313  0017FC  0100               	movlb	0	; () banked
+  1314  0017FE  0100               	movlb	0	; () banked
+  1315  001800  67E5               	tstfsz	((SCI_Out@i))&0ffh
+  1316  001802  D001               	goto	u651
+  1317  001804  D001               	goto	u650
+  1318  001806                     u651:
+  1319  001806  D001               	goto	l149
+  1320  001808                     u650:
+  1321  001808  D02F               	goto	l150
+  1322                           	
+  1323  00180A                     l149:		; BSR set to: ?
+  1324                           
+  1325                           	line	120
+  1326                           ;lcd_portd.c: 120: if (i == N) { while(!TRMT); T
+                                 XREG = '.'; }
+  1327  00180A  0100               	movlb	0	; () banked
+  1328  00180C  0100               	movlb	0	; () banked
+  1329  00180E  51E4               	movf	((SCI_Out@N))&0ffh,w
+  1330  001810  0100               	movlb	0	; () banked
+  1331  001812  0100               	movlb	0	; () banked
+  1332  001814  63E5               	cpfseq	((SCI_Out@i))&0ffh
+  1333  001816  D001               	goto	u661
+  1334  001818  D001               	goto	u660
+  1335  00181A                     u661:
+  1336  00181A  D007               	goto	l152
+  1337  00181C                     u660:
+  1338  00181C  D000               	goto	l153
+  1339                           	
+  1340  00181E                     l153:		; BSR set to: ?
+  1341                           
+  1342  00181E  A2AC               	btfss	c:(32097/8),(32097)&7	;volatile
+  1343  001820  D001               	goto	u671
+  1344  001822  D001               	goto	u670
+  1345  001824                     u671:
+  1346  001824  D7FC               	goto	l153
+  1347  001826                     u670:
+  1348                           	
+  1349  001826                     l155:		; BSR set to: ?
+  1350                           
+  1351  001826  0E2E               	movlw	low(02Eh)
+  1352  001828  6EAD               	movwf	((c:4013)),c	;volatile
+  1353                           	
+  1354  00182A                     l152:		; BSR set to: ?
+  1355                           
+  1356                           	line	121
+  1357                           ;lcd_portd.c: 121: while(!TRMT); TXREG = A[i-1] 
+                                 + 48;
+  1358  00182A  D000               	goto	l156
+  1359                           	
+  1360  00182C                     l156:		; BSR set to: ?
+  1361                           
+  1362  00182C  A2AC               	btfss	c:(32097/8),(32097)&7	;volatile
+  1363  00182E  D001               	goto	u681
+  1364  001830  D001               	goto	u680
+  1365  001832                     u681:
+  1366  001832  D7FC               	goto	l156
+  1367  001834                     u680:
+  1368                           	
+  1369  001834                     l158:		; BSR set to: ?
+  1370                           
+  1371  001834  C0E5  F0F0         	movff	(SCI_Out@i),??_SCI_Out+11+0
+  1372  001838  0EFF               	movlw	-1
+  1373  00183A  0100               	movlb	0	; () banked
+  1374  00183C  27F0               	addwf	(??_SCI_Out+11+0)&0ffh
+  1375  00183E  0100               	movlb	0	; () banked
+  1376  001840  0EE6               	movlw	low(SCI_Out@A)
+  1377  001842  0100               	movlb	0	; () banked
+  1378  001844  25F0               	addwf	(??_SCI_Out+11+0)&0ffh,w
+  1379  001846  6EE9               	movwf	c:fsr0l
+  1380  001848  6AEA               	clrf	1+c:fsr0l
+  1381  00184A  0100               	movlb	0	; () banked
+  1382  00184C  0E00               	movlw	high(SCI_Out@A)
+  1383  00184E  22EA               	addwfc	1+c:fsr0l
+  1384  001850  50EF               	movf	indf0,w
+  1385  001852  0F30               	addlw	low(030h)
+  1386  001854  6EAD               	movwf	((c:4013)),c	;volatile
+  1387                           	line	119
+  1388  001856  0100               	movlb	0	; () banked
+  1389  001858  0100               	movlb	0	; () banked
+  1390  00185A  07E5               	decf	((SCI_Out@i))&0ffh
+  1391  00185C  0100               	movlb	0	; () banked
+  1392  00185E  0100               	movlb	0	; () banked
+  1393  001860  67E5               	tstfsz	((SCI_Out@i))&0ffh
+  1394  001862  D001               	goto	u691
+  1395  001864  D001               	goto	u690
+  1396  001866                     u691:
+  1397  001866  D7D1               	goto	l149
+  1398  001868                     u690:
+  1399                           	
+  1400  001868                     l150:		; BSR set to: ?
+  1401                           
+  1402                           	line	123
+  1403                           ;lcd_portd.c: 122: }
+  1404                           ;lcd_portd.c: 123: }
+  1405  001868                     l140:
+  1406                           			; BSR set to: ?
+  1407                           
+  1408  001868  0012               	return
+  1409                           	opt stack 0
+  1410                           GLOBAL __end_of_SCI_Out
+  1411  00186A                     	__end_of_SCI_Out:
+  1412                           	FNSIZE	_SCI_Out,12,6
+  1413                           ; =============== function _SCI_Out ends =======
+                                 =====
+  1414                           
+  1415                           	signat	_SCI_Out,12408
+  1416                           	global	_LCD_Init
+  1417                           	global	??_LCD_Init
+  1418                           	global	?_LCD_Init
+  1419                                   psect   text6,class=CODE,space=0,reloc=2
+  1420                           
+  1421                           	opt lm
+  1422                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+  1423                           	line	73
+  1424  000000                     	__size_of_LCD_Init	equ	__end_of_LCD_Init-_LCD_I
+                                 nit
+  1425                           ;lcd_portd.c: 72: void LCD_Init(void)
+  1426                           ;lcd_portd.c: 73: {
+  1427                           	
+  1428  001902                     _LCD_Init:		; BSR set to: ?
+  1429                           
+  1430                           	opt stack 30
+  1431                           	line	74
+  1432                           ;lcd_portd.c: 74: TRISD = 0x01;
+  1433  001902  0E01               	movlw	low(01h)
+  1434  001904  6E95               	movwf	((c:3989)),c	;volatile
+  1435                           	line	75
+  1436                           ;lcd_portd.c: 75: RD1 = 0;
+  1437  001906  9283               	bcf	c:(31769/8),(31769)&7	;volatile
+  1438                           	line	76
+  1439                           ;lcd_portd.c: 76: LCD_Inst(0x33);
+  1440  001908  0100               	movlb	0	; () banked
+  1441  00190A  6FDF               	movwf	(??_LCD_Init+0+0)&0ffh
+  1442  00190C  0E33               	movlw	low(033h)
+  1443  00190E  0100               	movlb	0	; () banked
+  1444  001910  0100               	movlb	0	; () banked
+  1445  001912  6FE1               	movwf	((?_LCD_Inst))&0ffh
+  1446  001914  0100               	movlb	0	; () banked
+  1447  001916  51DF               	movf	(??_LCD_Init+0+0)&0ffh,w
+  1448  001918  EC4B  F00D         	call	_LCD_Inst	;wreg free
+  1449                           	line	77
+  1450                           ;lcd_portd.c: 77: LCD_Inst(0x32);
+  1451  00191C  0100               	movlb	0	; () banked
+  1452  00191E  6FDF               	movwf	(??_LCD_Init+0+0)&0ffh
+  1453  001920  0E32               	movlw	low(032h)
+  1454  001922  0100               	movlb	0	; () banked
+  1455  001924  0100               	movlb	0	; () banked
+  1456  001926  6FE1               	movwf	((?_LCD_Inst))&0ffh
+  1457  001928  0100               	movlb	0	; () banked
+  1458  00192A  51DF               	movf	(??_LCD_Init+0+0)&0ffh,w
+  1459  00192C  EC4B  F00D         	call	_LCD_Inst	;wreg free
+  1460                           	line	78
+  1461                           ;lcd_portd.c: 78: LCD_Inst(0x28);
+  1462  001930  0100               	movlb	0	; () banked
+  1463  001932  6FDF               	movwf	(??_LCD_Init+0+0)&0ffh
+  1464  001934  0E28               	movlw	low(028h)
+  1465  001936  0100               	movlb	0	; () banked
+  1466  001938  0100               	movlb	0	; () banked
+  1467  00193A  6FE1               	movwf	((?_LCD_Inst))&0ffh
+  1468  00193C  0100               	movlb	0	; () banked
+  1469  00193E  51DF               	movf	(??_LCD_Init+0+0)&0ffh,w
+  1470  001940  EC4B  F00D         	call	_LCD_Inst	;wreg free
+  1471                           	line	79
+  1472                           ;lcd_portd.c: 79: LCD_Inst(0x0E);
+  1473  001944  0100               	movlb	0	; () banked
+  1474  001946  6FDF               	movwf	(??_LCD_Init+0+0)&0ffh
+  1475  001948  0E0E               	movlw	low(0Eh)
+  1476  00194A  0100               	movlb	0	; () banked
+  1477  00194C  0100               	movlb	0	; () banked
+  1478  00194E  6FE1               	movwf	((?_LCD_Inst))&0ffh
+  1479  001950  0100               	movlb	0	; () banked
+  1480  001952  51DF               	movf	(??_LCD_Init+0+0)&0ffh,w
+  1481  001954  EC4B  F00D         	call	_LCD_Inst	;wreg free
+  1482                           	line	80
+  1483                           ;lcd_portd.c: 80: LCD_Inst(0x01);
+  1484  001958  0100               	movlb	0	; () banked
+  1485  00195A  6FDF               	movwf	(??_LCD_Init+0+0)&0ffh
+  1486  00195C  0E01               	movlw	low(01h)
+  1487  00195E  0100               	movlb	0	; () banked
+  1488  001960  0100               	movlb	0	; () banked
+  1489  001962  6FE1               	movwf	((?_LCD_Inst))&0ffh
+  1490  001964  0100               	movlb	0	; () banked
+  1491  001966  51DF               	movf	(??_LCD_Init+0+0)&0ffh,w
+  1492  001968  EC4B  F00D         	call	_LCD_Inst	;wreg free
+  1493                           	line	81
+  1494                           ;lcd_portd.c: 81: LCD_Inst(0x06);
+  1495  00196C  0100               	movlb	0	; () banked
+  1496  00196E  6FDF               	movwf	(??_LCD_Init+0+0)&0ffh
+  1497  001970  0E06               	movlw	low(06h)
+  1498  001972  0100               	movlb	0	; () banked
+  1499  001974  0100               	movlb	0	; () banked
+  1500  001976  6FE1               	movwf	((?_LCD_Inst))&0ffh
+  1501  001978  0100               	movlb	0	; () banked
+  1502  00197A  51DF               	movf	(??_LCD_Init+0+0)&0ffh,w
+  1503  00197C  EC4B  F00D         	call	_LCD_Inst	;wreg free
+  1504                           	line	82
+  1505                           ;lcd_portd.c: 82: Wait_ms(100);
+  1506  001980  0E64               	movlw	low(064h)
+  1507  001982  0100               	movlb	0	; () banked
+  1508  001984  0100               	movlb	0	; () banked
+  1509  001986  6FE3               	movwf	((?_Wait_ms))&0ffh
+  1510  001988  0E00               	movlw	high(064h)
+  1511  00198A  0100               	movlb	0	; () banked
+  1512  00198C  6FE4               	movwf	((?_Wait_ms+1))&0ffh
+  1513  00198E  EC0C  F00D         	call	_Wait_ms	;wreg free
+  1514                           	line	83
+  1515                           ;lcd_portd.c: 83: }
+  1516  001992                     l129:
+  1517                           			; BSR set to: ?
+  1518                           
+  1519  001992  0012               	return
+  1520                           	opt stack 0
+  1521                           GLOBAL __end_of_LCD_Init
+  1522  001994                     	__end_of_LCD_Init:
+  1523                           	FNSIZE	_LCD_Init,1,0
+  1524                           ; =============== function _LCD_Init ends ======
+                                 ======
+  1525                           
+  1526                           	signat	_LCD_Init,88
+  1527                           	global	___aldiv
+  1528                           	global	??___aldiv
+  1529                           	global	?___aldiv
+  1530                                   psect   text7,class=CODE,space=0,reloc=2
+  1531                           
+  1532                           	opt lm
+  1533                           	file	"C:\Program Files (x86)\HI-TECH Software\P
+                                 ICC-18\PRO\9.63\sources\aldiv.c"
+  1534                           	line	5
+  1535  000000                     	__size_of___aldiv	equ	__end_of___aldiv-___aldiv
+  1536                           	
+  1537  001228                     ___aldiv:		; BSR set to: ?
+  1538                           
+  1539                           	opt stack 29
+  1540                           	line	9
+  1541  001228  0100               	movlb	0	; () banked
+  1542  00122A  6FFF               	movwf	(??___aldiv+6+0)&0ffh
+  1543  00122C  0E00               	movlw	low(0)
+  1544  00122E  0100               	movlb	0	; () banked
+  1545  001230  0100               	movlb	0	; () banked
+  1546  001232  6FFA               	movwf	((___aldiv@sign))&0ffh
+  1547  001234  0100               	movlb	0	; () banked
+  1548  001236  51FF               	movf	(??___aldiv+6+0)&0ffh,w
+  1549                           	line	10
+  1550  001238  0100               	movlb	0	; () banked
+  1551  00123A  0100               	movlb	0	; () banked
+  1552  00123C  AFF8               	btfss	((___aldiv@divisor+3))&0ffh,7
+  1553  00123E  D001               	goto	u761
+  1554  001240  D001               	goto	u760
+  1555  001242                     u761:
+  1556  001242  D018               	goto	l204
+  1557  001244                     u760:
+  1558                           	line	11
+  1559  001244  0100               	movlb	0	; () banked
+  1560  001246  0100               	movlb	0	; () banked
+  1561  001248  1FF8               	comf	((___aldiv@divisor+3))&0ffh
+  1562  00124A  0100               	movlb	0	; () banked
+  1563  00124C  1FF7               	comf	((___aldiv@divisor+2))&0ffh
+  1564  00124E  0100               	movlb	0	; () banked
+  1565  001250  1FF6               	comf	((___aldiv@divisor+1))&0ffh
+  1566  001252  0100               	movlb	0	; () banked
+  1567  001254  6DF5               	negf	((___aldiv@divisor))&0ffh
+  1568  001256  0E00               	movlw	0
+  1569  001258  0100               	movlb	0	; () banked
+  1570  00125A  23F6               	addwfc	((___aldiv@divisor+1))&0ffh
+  1571  00125C  0100               	movlb	0	; () banked
+  1572  00125E  23F7               	addwfc	((___aldiv@divisor+2))&0ffh
+  1573  001260  0100               	movlb	0	; () banked
+  1574  001262  23F8               	addwfc	((___aldiv@divisor+3))&0ffh
+  1575                           	line	12
+  1576  001264  0100               	movlb	0	; () banked
+  1577  001266  6FFF               	movwf	(??___aldiv+6+0)&0ffh
+  1578  001268  0E01               	movlw	low(01h)
+  1579  00126A  0100               	movlb	0	; () banked
+  1580  00126C  0100               	movlb	0	; () banked
+  1581  00126E  6FFA               	movwf	((___aldiv@sign))&0ffh
+  1582  001270  0100               	movlb	0	; () banked
+  1583  001272  51FF               	movf	(??___aldiv+6+0)&0ffh,w
+  1584                           	line	13
+  1585                           	
+  1586  001274                     l204:		; BSR set to: ?
+  1587                           
+  1588                           	line	14
+  1589  001274  0100               	movlb	0	; () banked
+  1590  001276  0100               	movlb	0	; () banked
+  1591  001278  AFF4               	btfss	((___aldiv@dividend+3))&0ffh,7
+  1592  00127A  D001               	goto	u771
+  1593  00127C  D001               	goto	u770
+  1594  00127E                     u771:
+  1595  00127E  D014               	goto	l205
+  1596  001280                     u770:
+  1597                           	line	15
+  1598  001280  0100               	movlb	0	; () banked
+  1599  001282  0100               	movlb	0	; () banked
+  1600  001284  1FF4               	comf	((___aldiv@dividend+3))&0ffh
+  1601  001286  0100               	movlb	0	; () banked
+  1602  001288  1FF3               	comf	((___aldiv@dividend+2))&0ffh
+  1603  00128A  0100               	movlb	0	; () banked
+  1604  00128C  1FF2               	comf	((___aldiv@dividend+1))&0ffh
+  1605  00128E  0100               	movlb	0	; () banked
+  1606  001290  6DF1               	negf	((___aldiv@dividend))&0ffh
+  1607  001292  0E00               	movlw	0
+  1608  001294  0100               	movlb	0	; () banked
+  1609  001296  23F2               	addwfc	((___aldiv@dividend+1))&0ffh
+  1610  001298  0100               	movlb	0	; () banked
+  1611  00129A  23F3               	addwfc	((___aldiv@dividend+2))&0ffh
+  1612  00129C  0100               	movlb	0	; () banked
+  1613  00129E  23F4               	addwfc	((___aldiv@dividend+3))&0ffh
+  1614                           	line	16
+  1615  0012A0  0E01               	movlw	(01h)&0ffh
+  1616  0012A2  0100               	movlb	0	; () banked
+  1617  0012A4  0100               	movlb	0	; () banked
+  1618  0012A6  1BFA               	xorwf	((___aldiv@sign))&0ffh
+  1619                           	line	17
+  1620                           	
+  1621  0012A8                     l205:		; BSR set to: ?
+  1622                           
+  1623                           	line	18
+  1624  0012A8  0E00               	movlw	low(0)
+  1625  0012AA  0100               	movlb	0	; () banked
+  1626  0012AC  0100               	movlb	0	; () banked
+  1627  0012AE  6FFB               	movwf	((___aldiv@quotient))&0ffh
+  1628  0012B0  0E00               	movlw	high(0)
+  1629  0012B2  0100               	movlb	0	; () banked
+  1630  0012B4  6FFC               	movwf	((___aldiv@quotient+1))&0ffh
+  1631  0012B6  0E00               	movlw	low highword(0)
+  1632  0012B8  0100               	movlb	0	; () banked
+  1633  0012BA  6FFD               	movwf	((___aldiv@quotient+2))&0ffh
+  1634  0012BC  0E00               	movlw	high highword(0)
+  1635  0012BE  0100               	movlb	0	; () banked
+  1636  0012C0  6FFE               	movwf	((___aldiv@quotient+3))&0ffh
+  1637                           	line	19
+  1638  0012C2  0100               	movlb	0	; () banked
+  1639  0012C4  51F8               	movf	((___aldiv@divisor+3))&0ffh,w
+  1640  0012C6  11F5               	iorwf ((___aldiv@divisor))&0ffh,w
+  1641  0012C8  11F6               	iorwf ((___aldiv@divisor+1))&0ffh,w
+  1642  0012CA  11F7               	iorwf ((___aldiv@divisor+2))&0ffh,w
+  1643                           
+  1644  0012CC  B4D8               	btfsc	status,2
+  1645  0012CE  D001               	goto	u781
+  1646  0012D0  D001               	goto	u780
+  1647  0012D2                     u781:
+  1648  0012D2  D06B               	goto	l206
+  1649  0012D4                     u780:
+  1650                           	line	20
+  1651  0012D4  0100               	movlb	0	; () banked
+  1652  0012D6  6FFF               	movwf	(??___aldiv+6+0)&0ffh
+  1653  0012D8  0E01               	movlw	low(01h)
+  1654  0012DA  0100               	movlb	0	; () banked
+  1655  0012DC  0100               	movlb	0	; () banked
+  1656  0012DE  6FF9               	movwf	((___aldiv@counter))&0ffh
+  1657  0012E0  0100               	movlb	0	; () banked
+  1658  0012E2  51FF               	movf	(??___aldiv+6+0)&0ffh,w
+  1659                           	line	21
+  1660  0012E4  D00D               	goto	l207
+  1661                           	
+  1662  0012E6                     l208:		; BSR set to: ?
+  1663                           
+  1664                           	line	22
+  1665  0012E6  0100               	movlb	0	; () banked
+  1666  0012E8  90D8               	bcf	status,0
+  1667  0012EA  0100               	movlb	0	; () banked
+  1668  0012EC  37F5               	rlcf	((___aldiv@divisor))&0ffh
+  1669  0012EE  0100               	movlb	0	; () banked
+  1670  0012F0  37F6               	rlcf	((___aldiv@divisor+1))&0ffh
+  1671  0012F2  0100               	movlb	0	; () banked
+  1672  0012F4  37F7               	rlcf	((___aldiv@divisor+2))&0ffh
+  1673  0012F6  0100               	movlb	0	; () banked
+  1674  0012F8  37F8               	rlcf	((___aldiv@divisor+3))&0ffh
+  1675                           	line	23
+  1676  0012FA  0100               	movlb	0	; () banked
+  1677  0012FC  0100               	movlb	0	; () banked
+  1678  0012FE  2BF9               	incf	((___aldiv@counter))&0ffh
+  1679                           	line	24
+  1680                           	
+  1681  001300                     l207:		; BSR set to: ?
+  1682                           
+  1683                           	line	21
+  1684  001300  0100               	movlb	0	; () banked
+  1685                           	
+  1686  001302  0100               	movlb	0	; () banked
+  1687  001304  AFF8               	btfss	((___aldiv@divisor+3))&0ffh,(31)&7
+  1688  001306  D001               	goto	u791
+  1689  001308  D001               	goto	u790
+  1690  00130A                     u791:
+  1691  00130A  D7ED               	goto	l208
+  1692  00130C                     u790:
+  1693                           	
+  1694  00130C                     l209:		; BSR set to: ?
+  1695                           
+  1696                           	line	25
+  1697                           	
+  1698  00130C                     l212:		; BSR set to: ?
+  1699                           
+  1700                           	line	26
+  1701  00130C  0100               	movlb	0	; () banked
+  1702  00130E  90D8               	bcf	status,0
+  1703  001310  0100               	movlb	0	; () banked
+  1704  001312  37FB               	rlcf	((___aldiv@quotient))&0ffh
+  1705  001314  0100               	movlb	0	; () banked
+  1706  001316  37FC               	rlcf	((___aldiv@quotient+1))&0ffh
+  1707  001318  0100               	movlb	0	; () banked
+  1708  00131A  37FD               	rlcf	((___aldiv@quotient+2))&0ffh
+  1709  00131C  0100               	movlb	0	; () banked
+  1710  00131E  37FE               	rlcf	((___aldiv@quotient+3))&0ffh
+  1711                           	line	27
+  1712  001320  0100               	movlb	0	; () banked
+  1713  001322  0100               	movlb	0	; () banked
+  1714  001324  51F5               	movf	((___aldiv@divisor))&0ffh,w
+  1715  001326  0100               	movlb	0	; () banked
+  1716  001328  0100               	movlb	0	; () banked
+  1717  00132A  5DF1               	subwf	((___aldiv@dividend))&0ffh,w
+  1718  00132C  0100               	movlb	0	; () banked
+  1719  00132E  0100               	movlb	0	; () banked
+  1720  001330  51F6               	movf	((___aldiv@divisor+1))&0ffh,w
+  1721  001332  0100               	movlb	0	; () banked
+  1722  001334  0100               	movlb	0	; () banked
+  1723  001336  59F2               	subwfb	((___aldiv@dividend+1))&0ffh,w
+  1724  001338  0100               	movlb	0	; () banked
+  1725  00133A  0100               	movlb	0	; () banked
+  1726  00133C  51F7               	movf	((___aldiv@divisor+2))&0ffh,w
+  1727  00133E  0100               	movlb	0	; () banked
+  1728  001340  0100               	movlb	0	; () banked
+  1729  001342  59F3               	subwfb	((___aldiv@dividend+2))&0ffh,w
+  1730  001344  0100               	movlb	0	; () banked
+  1731  001346  0100               	movlb	0	; () banked
+  1732  001348  51F8               	movf	((___aldiv@divisor+3))&0ffh,w
+  1733  00134A  0100               	movlb	0	; () banked
+  1734  00134C  0100               	movlb	0	; () banked
+  1735  00134E  59F4               	subwfb	((___aldiv@dividend+3))&0ffh,w
+  1736  001350  A0D8               	btfss	status,0
+  1737  001352  D001               	goto	u801
+  1738  001354  D001               	goto	u800
+  1739  001356                     u801:
+  1740  001356  D01B               	goto	l213
+  1741  001358                     u800:
+  1742                           	line	28
+  1743  001358  0100               	movlb	0	; () banked
+  1744  00135A  0100               	movlb	0	; () banked
+  1745  00135C  51F5               	movf	((___aldiv@divisor))&0ffh,w
+  1746  00135E  0100               	movlb	0	; () banked
+  1747  001360  0100               	movlb	0	; () banked
+  1748  001362  5FF1               	subwf	((___aldiv@dividend))&0ffh
+  1749  001364  0100               	movlb	0	; () banked
+  1750  001366  0100               	movlb	0	; () banked
+  1751  001368  51F6               	movf	((___aldiv@divisor+1))&0ffh,w
+  1752  00136A  0100               	movlb	0	; () banked
+  1753  00136C  0100               	movlb	0	; () banked
+  1754  00136E  5BF2               	subwfb	((___aldiv@dividend+1))&0ffh
+  1755  001370  0100               	movlb	0	; () banked
+  1756  001372  0100               	movlb	0	; () banked
+  1757  001374  51F7               	movf	((___aldiv@divisor+2))&0ffh,w
+  1758  001376  0100               	movlb	0	; () banked
+  1759  001378  0100               	movlb	0	; () banked
+  1760  00137A  5BF3               	subwfb	((___aldiv@dividend+2))&0ffh
+  1761  00137C  0100               	movlb	0	; () banked
+  1762  00137E  0100               	movlb	0	; () banked
+  1763  001380  51F8               	movf	((___aldiv@divisor+3))&0ffh,w
+  1764  001382  0100               	movlb	0	; () banked
+  1765  001384  0100               	movlb	0	; () banked
+  1766  001386  5BF4               	subwfb	((___aldiv@dividend+3))&0ffh
+  1767                           	line	29
+  1768  001388  0100               	movlb	0	; () banked
+  1769  00138A  0100               	movlb	0	; () banked
+  1770  00138C  81FB               	bsf	(0+(0/8)+(___aldiv@quotient))&0ffh,(0)&7
+  1771                           	line	30
+  1772                           	
+  1773  00138E                     l213:		; BSR set to: ?
+  1774                           
+  1775                           	line	31
+  1776  00138E  0100               	movlb	0	; () banked
+  1777  001390  90D8               	bcf	status,0
+  1778  001392  0100               	movlb	0	; () banked
+  1779  001394  33F8               	rrcf	((___aldiv@divisor+3))&0ffh
+  1780  001396  0100               	movlb	0	; () banked
+  1781  001398  33F7               	rrcf	((___aldiv@divisor+2))&0ffh
+  1782  00139A  0100               	movlb	0	; () banked
+  1783  00139C  33F6               	rrcf	((___aldiv@divisor+1))&0ffh
+  1784  00139E  0100               	movlb	0	; () banked
+  1785  0013A0  33F5               	rrcf	((___aldiv@divisor))&0ffh
+  1786                           	line	32
+  1787  0013A2  0100               	movlb	0	; () banked
+  1788  0013A4  0100               	movlb	0	; () banked
+  1789  0013A6  2FF9               	decfsz	((___aldiv@counter))&0ffh
+  1790                           	
+  1791  0013A8  D7B1               	goto	l212
+  1792                           	
+  1793  0013AA                     l211:		; BSR set to: ?
+  1794                           
+  1795                           	line	33
+  1796                           	
+  1797  0013AA                     l206:		; BSR set to: ?
+  1798                           
+  1799                           	line	34
+  1800  0013AA  0100               	movlb	0	; () banked
+  1801  0013AC  0100               	movlb	0	; () banked
+  1802  0013AE  51FA               	movf	((___aldiv@sign))&0ffh,w
+  1803  0013B0  B4D8               	btfsc	status,2
+  1804  0013B2  D001               	goto	u811
+  1805  0013B4  D001               	goto	u810
+  1806  0013B6                     u811:
+  1807  0013B6  D010               	goto	l214
+  1808  0013B8                     u810:
+  1809                           	line	35
+  1810  0013B8  0100               	movlb	0	; () banked
+  1811  0013BA  0100               	movlb	0	; () banked
+  1812  0013BC  1FFE               	comf	((___aldiv@quotient+3))&0ffh
+  1813  0013BE  0100               	movlb	0	; () banked
+  1814  0013C0  1FFD               	comf	((___aldiv@quotient+2))&0ffh
+  1815  0013C2  0100               	movlb	0	; () banked
+  1816  0013C4  1FFC               	comf	((___aldiv@quotient+1))&0ffh
+  1817  0013C6  0100               	movlb	0	; () banked
+  1818  0013C8  6DFB               	negf	((___aldiv@quotient))&0ffh
+  1819  0013CA  0E00               	movlw	0
+  1820  0013CC  0100               	movlb	0	; () banked
+  1821  0013CE  23FC               	addwfc	((___aldiv@quotient+1))&0ffh
+  1822  0013D0  0100               	movlb	0	; () banked
+  1823  0013D2  23FD               	addwfc	((___aldiv@quotient+2))&0ffh
+  1824  0013D4  0100               	movlb	0	; () banked
+  1825  0013D6  23FE               	addwfc	((___aldiv@quotient+3))&0ffh
+  1826                           	
+  1827  0013D8                     l214:		; BSR set to: ?
+  1828                           
+  1829                           	line	36
+  1830  0013D8  C0FB  F0F1         	movff	(___aldiv@quotient),(?___aldiv)
+  1831  0013DC  C0FC  F0F2         	movff	(___aldiv@quotient+1),(?___aldiv+1)
+  1832  0013E0  C0FD  F0F3         	movff	(___aldiv@quotient+2),(?___aldiv+2)
+  1833  0013E4  C0FE  F0F4         	movff	(___aldiv@quotient+3),(?___aldiv+3)
+  1834  0013E8  D000               	goto	l203
+  1835                           	line	37
+  1836  0013EA                     l203:
+  1837                           			; BSR set to: ?
+  1838                           
+  1839  0013EA  0012               	return
+  1840                           	opt stack 0
+  1841                           GLOBAL __end_of___aldiv
+  1842  0013EC                     	__end_of___aldiv:
+  1843                           	FNSIZE	___aldiv,7,8
+  1844                           ; =============== function ___aldiv ends =======
+                                 =====
+  1845                           
+  1846                           	signat	___aldiv,8316
+  1847                           	global	___almod
+  1848                           	global	??___almod
+  1849                           	global	?___almod
+  1850                                   psect   text8,class=CODE,space=0,reloc=2
+  1851                           
+  1852                           	opt lm
+  1853                           	file	"C:\Program Files (x86)\HI-TECH Software\P
+                                 ICC-18\PRO\9.63\sources\almod.c"
+  1854                           	line	5
+  1855  000000                     	__size_of___almod	equ	__end_of___almod-___almod
+  1856                           	
+  1857  001574                     ___almod:		; BSR set to: ?
+  1858                           
+  1859                           	opt stack 29
+  1860                           	line	8
+  1861  001574  0100               	movlb	0	; () banked
+  1862  001576  6FFB               	movwf	(??___almod+2+0)&0ffh
+  1863  001578  0E00               	movlw	low(0)
+  1864  00157A  0100               	movlb	0	; () banked
+  1865  00157C  0100               	movlb	0	; () banked
+  1866  00157E  6FF9               	movwf	((___almod@sign))&0ffh
+  1867  001580  0100               	movlb	0	; () banked
+  1868  001582  51FB               	movf	(??___almod+2+0)&0ffh,w
+  1869                           	line	9
+  1870  001584  0100               	movlb	0	; () banked
+  1871  001586  0100               	movlb	0	; () banked
+  1872  001588  AFF4               	btfss	((___almod@dividend+3))&0ffh,7
+  1873  00158A  D001               	goto	u821
+  1874  00158C  D001               	goto	u820
+  1875  00158E                     u821:
+  1876  00158E  D018               	goto	l216
+  1877  001590                     u820:
+  1878                           	line	10
+  1879  001590  0100               	movlb	0	; () banked
+  1880  001592  0100               	movlb	0	; () banked
+  1881  001594  1FF4               	comf	((___almod@dividend+3))&0ffh
+  1882  001596  0100               	movlb	0	; () banked
+  1883  001598  1FF3               	comf	((___almod@dividend+2))&0ffh
+  1884  00159A  0100               	movlb	0	; () banked
+  1885  00159C  1FF2               	comf	((___almod@dividend+1))&0ffh
+  1886  00159E  0100               	movlb	0	; () banked
+  1887  0015A0  6DF1               	negf	((___almod@dividend))&0ffh
+  1888  0015A2  0E00               	movlw	0
+  1889  0015A4  0100               	movlb	0	; () banked
+  1890  0015A6  23F2               	addwfc	((___almod@dividend+1))&0ffh
+  1891  0015A8  0100               	movlb	0	; () banked
+  1892  0015AA  23F3               	addwfc	((___almod@dividend+2))&0ffh
+  1893  0015AC  0100               	movlb	0	; () banked
+  1894  0015AE  23F4               	addwfc	((___almod@dividend+3))&0ffh
+  1895                           	line	11
+  1896  0015B0  0100               	movlb	0	; () banked
+  1897  0015B2  6FFB               	movwf	(??___almod+2+0)&0ffh
+  1898  0015B4  0E01               	movlw	low(01h)
+  1899  0015B6  0100               	movlb	0	; () banked
+  1900  0015B8  0100               	movlb	0	; () banked
+  1901  0015BA  6FF9               	movwf	((___almod@sign))&0ffh
+  1902  0015BC  0100               	movlb	0	; () banked
+  1903  0015BE  51FB               	movf	(??___almod+2+0)&0ffh,w
+  1904                           	line	12
+  1905                           	
+  1906  0015C0                     l216:		; BSR set to: ?
+  1907                           
+  1908                           	line	13
+  1909  0015C0  0100               	movlb	0	; () banked
+  1910  0015C2  0100               	movlb	0	; () banked
+  1911  0015C4  AFF8               	btfss	((___almod@divisor+3))&0ffh,7
+  1912  0015C6  D001               	goto	u831
+  1913  0015C8  D001               	goto	u830
+  1914  0015CA                     u831:
+  1915  0015CA  D010               	goto	l217
+  1916  0015CC                     u830:
+  1917                           	line	14
+  1918  0015CC  0100               	movlb	0	; () banked
+  1919  0015CE  0100               	movlb	0	; () banked
+  1920  0015D0  1FF8               	comf	((___almod@divisor+3))&0ffh
+  1921  0015D2  0100               	movlb	0	; () banked
+  1922  0015D4  1FF7               	comf	((___almod@divisor+2))&0ffh
+  1923  0015D6  0100               	movlb	0	; () banked
+  1924  0015D8  1FF6               	comf	((___almod@divisor+1))&0ffh
+  1925  0015DA  0100               	movlb	0	; () banked
+  1926  0015DC  6DF5               	negf	((___almod@divisor))&0ffh
+  1927  0015DE  0E00               	movlw	0
+  1928  0015E0  0100               	movlb	0	; () banked
+  1929  0015E2  23F6               	addwfc	((___almod@divisor+1))&0ffh
+  1930  0015E4  0100               	movlb	0	; () banked
+  1931  0015E6  23F7               	addwfc	((___almod@divisor+2))&0ffh
+  1932  0015E8  0100               	movlb	0	; () banked
+  1933  0015EA  23F8               	addwfc	((___almod@divisor+3))&0ffh
+  1934                           	
+  1935  0015EC                     l217:		; BSR set to: ?
+  1936                           
+  1937                           	line	15
+  1938  0015EC  0100               	movlb	0	; () banked
+  1939  0015EE  51F8               	movf	((___almod@divisor+3))&0ffh,w
+  1940  0015F0  11F5               	iorwf ((___almod@divisor))&0ffh,w
+  1941  0015F2  11F6               	iorwf ((___almod@divisor+1))&0ffh,w
+  1942  0015F4  11F7               	iorwf ((___almod@divisor+2))&0ffh,w
+  1943                           
+  1944  0015F6  B4D8               	btfsc	status,2
+  1945  0015F8  D001               	goto	u841
+  1946  0015FA  D001               	goto	u840
+  1947  0015FC                     u841:
+  1948  0015FC  D05E               	goto	l218
+  1949  0015FE                     u840:
+  1950                           	line	16
+  1951  0015FE  0100               	movlb	0	; () banked
+  1952  001600  6FFB               	movwf	(??___almod+2+0)&0ffh
+  1953  001602  0E01               	movlw	low(01h)
+  1954  001604  0100               	movlb	0	; () banked
+  1955  001606  0100               	movlb	0	; () banked
+  1956  001608  6FFA               	movwf	((___almod@counter))&0ffh
+  1957  00160A  0100               	movlb	0	; () banked
+  1958  00160C  51FB               	movf	(??___almod+2+0)&0ffh,w
+  1959                           	line	17
+  1960  00160E  D00D               	goto	l219
+  1961                           	
+  1962  001610                     l220:		; BSR set to: ?
+  1963                           
+  1964                           	line	18
+  1965  001610  0100               	movlb	0	; () banked
+  1966  001612  90D8               	bcf	status,0
+  1967  001614  0100               	movlb	0	; () banked
+  1968  001616  37F5               	rlcf	((___almod@divisor))&0ffh
+  1969  001618  0100               	movlb	0	; () banked
+  1970  00161A  37F6               	rlcf	((___almod@divisor+1))&0ffh
+  1971  00161C  0100               	movlb	0	; () banked
+  1972  00161E  37F7               	rlcf	((___almod@divisor+2))&0ffh
+  1973  001620  0100               	movlb	0	; () banked
+  1974  001622  37F8               	rlcf	((___almod@divisor+3))&0ffh
+  1975                           	line	19
+  1976  001624  0100               	movlb	0	; () banked
+  1977  001626  0100               	movlb	0	; () banked
+  1978  001628  2BFA               	incf	((___almod@counter))&0ffh
+  1979                           	line	20
+  1980                           	
+  1981  00162A                     l219:		; BSR set to: ?
+  1982                           
+  1983                           	line	17
+  1984  00162A  0100               	movlb	0	; () banked
+  1985                           	
+  1986  00162C  0100               	movlb	0	; () banked
+  1987  00162E  AFF8               	btfss	((___almod@divisor+3))&0ffh,(31)&7
+  1988  001630  D001               	goto	u851
+  1989  001632  D001               	goto	u850
+  1990  001634                     u851:
+  1991  001634  D7ED               	goto	l220
+  1992  001636                     u850:
+  1993                           	
+  1994  001636                     l221:		; BSR set to: ?
+  1995                           
+  1996                           	line	21
+  1997                           	
+  1998  001636                     l224:		; BSR set to: ?
+  1999                           
+  2000                           	line	22
+  2001  001636  0100               	movlb	0	; () banked
+  2002  001638  0100               	movlb	0	; () banked
+  2003  00163A  51F5               	movf	((___almod@divisor))&0ffh,w
+  2004  00163C  0100               	movlb	0	; () banked
+  2005  00163E  0100               	movlb	0	; () banked
+  2006  001640  5DF1               	subwf	((___almod@dividend))&0ffh,w
+  2007  001642  0100               	movlb	0	; () banked
+  2008  001644  0100               	movlb	0	; () banked
+  2009  001646  51F6               	movf	((___almod@divisor+1))&0ffh,w
+  2010  001648  0100               	movlb	0	; () banked
+  2011  00164A  0100               	movlb	0	; () banked
+  2012  00164C  59F2               	subwfb	((___almod@dividend+1))&0ffh,w
+  2013  00164E  0100               	movlb	0	; () banked
+  2014  001650  0100               	movlb	0	; () banked
+  2015  001652  51F7               	movf	((___almod@divisor+2))&0ffh,w
+  2016  001654  0100               	movlb	0	; () banked
+  2017  001656  0100               	movlb	0	; () banked
+  2018  001658  59F3               	subwfb	((___almod@dividend+2))&0ffh,w
+  2019  00165A  0100               	movlb	0	; () banked
+  2020  00165C  0100               	movlb	0	; () banked
+  2021  00165E  51F8               	movf	((___almod@divisor+3))&0ffh,w
+  2022  001660  0100               	movlb	0	; () banked
+  2023  001662  0100               	movlb	0	; () banked
+  2024  001664  59F4               	subwfb	((___almod@dividend+3))&0ffh,w
+  2025  001666  A0D8               	btfss	status,0
+  2026  001668  D001               	goto	u861
+  2027  00166A  D001               	goto	u860
+  2028  00166C                     u861:
+  2029  00166C  D018               	goto	l225
+  2030  00166E                     u860:
+  2031                           	line	23
+  2032  00166E  0100               	movlb	0	; () banked
+  2033  001670  0100               	movlb	0	; () banked
+  2034  001672  51F5               	movf	((___almod@divisor))&0ffh,w
+  2035  001674  0100               	movlb	0	; () banked
+  2036  001676  0100               	movlb	0	; () banked
+  2037  001678  5FF1               	subwf	((___almod@dividend))&0ffh
+  2038  00167A  0100               	movlb	0	; () banked
+  2039  00167C  0100               	movlb	0	; () banked
+  2040  00167E  51F6               	movf	((___almod@divisor+1))&0ffh,w
+  2041  001680  0100               	movlb	0	; () banked
+  2042  001682  0100               	movlb	0	; () banked
+  2043  001684  5BF2               	subwfb	((___almod@dividend+1))&0ffh
+  2044  001686  0100               	movlb	0	; () banked
+  2045  001688  0100               	movlb	0	; () banked
+  2046  00168A  51F7               	movf	((___almod@divisor+2))&0ffh,w
+  2047  00168C  0100               	movlb	0	; () banked
+  2048  00168E  0100               	movlb	0	; () banked
+  2049  001690  5BF3               	subwfb	((___almod@dividend+2))&0ffh
+  2050  001692  0100               	movlb	0	; () banked
+  2051  001694  0100               	movlb	0	; () banked
+  2052  001696  51F8               	movf	((___almod@divisor+3))&0ffh,w
+  2053  001698  0100               	movlb	0	; () banked
+  2054  00169A  0100               	movlb	0	; () banked
+  2055  00169C  5BF4               	subwfb	((___almod@dividend+3))&0ffh
+  2056                           	
+  2057  00169E                     l225:		; BSR set to: ?
+  2058                           
+  2059                           	line	24
+  2060  00169E  0100               	movlb	0	; () banked
+  2061  0016A0  90D8               	bcf	status,0
+  2062  0016A2  0100               	movlb	0	; () banked
+  2063  0016A4  33F8               	rrcf	((___almod@divisor+3))&0ffh
+  2064  0016A6  0100               	movlb	0	; () banked
+  2065  0016A8  33F7               	rrcf	((___almod@divisor+2))&0ffh
+  2066  0016AA  0100               	movlb	0	; () banked
+  2067  0016AC  33F6               	rrcf	((___almod@divisor+1))&0ffh
+  2068  0016AE  0100               	movlb	0	; () banked
+  2069  0016B0  33F5               	rrcf	((___almod@divisor))&0ffh
+  2070                           	line	25
+  2071  0016B2  0100               	movlb	0	; () banked
+  2072  0016B4  0100               	movlb	0	; () banked
+  2073  0016B6  2FFA               	decfsz	((___almod@counter))&0ffh
+  2074                           	
+  2075  0016B8  D7BE               	goto	l224
+  2076                           	
+  2077  0016BA                     l223:		; BSR set to: ?
+  2078                           
+  2079                           	line	26
+  2080                           	
+  2081  0016BA                     l218:		; BSR set to: ?
+  2082                           
+  2083                           	line	27
+  2084  0016BA  0100               	movlb	0	; () banked
+  2085  0016BC  0100               	movlb	0	; () banked
+  2086  0016BE  51F9               	movf	((___almod@sign))&0ffh,w
+  2087  0016C0  B4D8               	btfsc	status,2
+  2088  0016C2  D001               	goto	u871
+  2089  0016C4  D001               	goto	u870
+  2090  0016C6                     u871:
+  2091  0016C6  D010               	goto	l226
+  2092  0016C8                     u870:
+  2093                           	line	28
+  2094  0016C8  0100               	movlb	0	; () banked
+  2095  0016CA  0100               	movlb	0	; () banked
+  2096  0016CC  1FF4               	comf	((___almod@dividend+3))&0ffh
+  2097  0016CE  0100               	movlb	0	; () banked
+  2098  0016D0  1FF3               	comf	((___almod@dividend+2))&0ffh
+  2099  0016D2  0100               	movlb	0	; () banked
+  2100  0016D4  1FF2               	comf	((___almod@dividend+1))&0ffh
+  2101  0016D6  0100               	movlb	0	; () banked
+  2102  0016D8  6DF1               	negf	((___almod@dividend))&0ffh
+  2103  0016DA  0E00               	movlw	0
+  2104  0016DC  0100               	movlb	0	; () banked
+  2105  0016DE  23F2               	addwfc	((___almod@dividend+1))&0ffh
+  2106  0016E0  0100               	movlb	0	; () banked
+  2107  0016E2  23F3               	addwfc	((___almod@dividend+2))&0ffh
+  2108  0016E4  0100               	movlb	0	; () banked
+  2109  0016E6  23F4               	addwfc	((___almod@dividend+3))&0ffh
+  2110                           	
+  2111  0016E8                     l226:		; BSR set to: ?
+  2112                           
+  2113                           	line	29
+  2114  0016E8  C0F1  F0F1         	movff	(___almod@dividend),(?___almod)
+  2115  0016EC  C0F2  F0F2         	movff	(___almod@dividend+1),(?___almod+1)
+  2116  0016F0  C0F3  F0F3         	movff	(___almod@dividend+2),(?___almod+2)
+  2117  0016F4  C0F4  F0F4         	movff	(___almod@dividend+3),(?___almod+3)
+  2118  0016F8  D000               	goto	l215
+  2119                           	line	30
+  2120  0016FA                     l215:
+  2121                           			; BSR set to: ?
+  2122                           
+  2123  0016FA  0012               	return
+  2124                           	opt stack 0
+  2125                           GLOBAL __end_of___almod
+  2126  0016FC                     	__end_of___almod:
+  2127                           	FNSIZE	___almod,3,8
+  2128                           ; =============== function ___almod ends =======
+                                 =====
+  2129                           
+  2130                           	signat	___almod,8316
+  2131                           	global	_LCD_Write
+  2132                           	global	??_LCD_Write
+  2133                           	global	?_LCD_Write
+  2134                                   psect   text9,class=CODE,space=0,reloc=2
+  2135                           
+  2136                           	opt lm
+  2137                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+  2138                           	line	62
+  2139  000000                     	__size_of_LCD_Write	equ	__end_of_LCD_Write-_LCD
+                                 _Write
+  2140                           ;lcd_portd.c: 61: void LCD_Write(unsigned char c
+                                 )
+  2141                           ;lcd_portd.c: 62: {
+  2142                           	
+  2143  001AE4                     _LCD_Write:		; BSR set to: ?
+  2144                           
+  2145                           	opt stack 29
+  2146                           	line	63
+  2147                           ;lcd_portd.c: 63: RD2 = 1;
+  2148  001AE4  8483               	bsf	c:(31770/8),(31770)&7	;volatile
+  2149                           	line	64
+  2150                           ;lcd_portd.c: 64: PORTD = (PORTD & 0x0F) | (c & 
+                                 0xF0);
+  2151  001AE6  C0F1  F0F2         	movff	(LCD_Write@c),??_LCD_Write+0+0
+  2152  001AEA  0EF0               	movlw	0F0h
+  2153  001AEC  0100               	movlb	0	; () banked
+  2154  001AEE  17F2               	andwf	(??_LCD_Write+0+0)&0ffh
+  2155  001AF0  5083               	movf	((c:3971)),c,w	;volatile
+  2156  001AF2  0B0F               	andlw	low(0Fh)
+  2157  001AF4  0100               	movlb	0	; () banked
+  2158  001AF6  11F2               	iorwf	(??_LCD_Write+0+0)&0ffh,w
+  2159  001AF8  6E83               	movwf	((c:3971)),c	;volatile
+  2160                           	line	65
+  2161                           ;lcd_portd.c: 65: LCD_Strobe();
+  2162  001AFA  ECBA  F00D         	call	_LCD_Strobe	;wreg free
+  2163                           	line	66
+  2164                           ;lcd_portd.c: 66: PORTD = (PORTD & 0x0F) | ((c<<
+                                 4) & 0xF0);
+  2165  001AFE  C0F1  F0F2         	movff	(LCD_Write@c),??_LCD_Write+0+0
+  2166  001B02  0100               	movlb	0	; () banked
+  2167  001B04  3BF2               	swapf	(??_LCD_Write+0+0)&0ffh
+  2168  001B06  0EF0               	movlw	(0ffh shl 4) & 0ffh
+  2169  001B08  17F2               	andwf	(??_LCD_Write+0+0)&0ffh
+  2170  001B0A  0EF0               	movlw	0F0h
+  2171  001B0C  0100               	movlb	0	; () banked
+  2172  001B0E  17F2               	andwf	(??_LCD_Write+0+0)&0ffh
+  2173  001B10  5083               	movf	((c:3971)),c,w	;volatile
+  2174  001B12  0B0F               	andlw	low(0Fh)
+  2175  001B14  0100               	movlb	0	; () banked
+  2176  001B16  11F2               	iorwf	(??_LCD_Write+0+0)&0ffh,w
+  2177  001B18  6E83               	movwf	((c:3971)),c	;volatile
+  2178                           	line	67
+  2179                           ;lcd_portd.c: 67: LCD_Strobe();
+  2180  001B1A  ECBA  F00D         	call	_LCD_Strobe	;wreg free
+  2181                           	line	69
+  2182                           ;lcd_portd.c: 69: }
+  2183  001B1E                     l128:
+  2184                           			; BSR set to: ?
+  2185                           
+  2186  001B1E  0012               	return
+  2187                           	opt stack 0
+  2188                           GLOBAL __end_of_LCD_Write
+  2189  001B20                     	__end_of_LCD_Write:
+  2190                           	FNSIZE	_LCD_Write,1,1
+  2191                           ; =============== function _LCD_Write ends =====
+                                 =======
+  2192                           
+  2193                           	signat	_LCD_Write,4216
+  2194                           	global	_LCD_Inst
+  2195                           	global	??_LCD_Inst
+  2196                           	global	?_LCD_Inst
+  2197                                   psect   text10,class=CODE,space=0,reloc=
+                                 2
+  2198                           
+  2199                           	opt lm
+  2200                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+  2201                           	line	44
+  2202  000000                     	__size_of_LCD_Inst	equ	__end_of_LCD_Inst-_LCD_I
+                                 nst
+  2203                           ;lcd_portd.c: 43: void LCD_Inst(unsigned char c)
+  2204                           ;lcd_portd.c: 44: {
+  2205                           	
+  2206  001A96                     _LCD_Inst:		; BSR set to: ?
+  2207                           
+  2208                           	opt stack 29
+  2209                           	line	45
+  2210  001A96  9483               	bcf	c:(31770/8),(31770)&7	;volatile
+  2211                           	line	46
+  2212                           ;lcd_portd.c: 46: PORTD = (PORTD & 0x0F) | (c & 
+                                 0xF0);
+  2213  001A98  C0E1  F0E2         	movff	(LCD_Inst@c),??_LCD_Inst+0+0
+  2214  001A9C  0EF0               	movlw	0F0h
+  2215  001A9E  0100               	movlb	0	; () banked
+  2216  001AA0  17E2               	andwf	(??_LCD_Inst+0+0)&0ffh
+  2217  001AA2  5083               	movf	((c:3971)),c,w	;volatile
+  2218  001AA4  0B0F               	andlw	low(0Fh)
+  2219  001AA6  0100               	movlb	0	; () banked
+  2220  001AA8  11E2               	iorwf	(??_LCD_Inst+0+0)&0ffh,w
+  2221  001AAA  6E83               	movwf	((c:3971)),c	;volatile
+  2222                           	line	47
+  2223                           ;lcd_portd.c: 47: LCD_Strobe();
+  2224  001AAC  ECBA  F00D         	call	_LCD_Strobe	;wreg free
+  2225                           	line	48
+  2226                           ;lcd_portd.c: 48: PORTD = (PORTD & 0x0F) | ((c<<
+                                 4) & 0xF0);
+  2227  001AB0  C0E1  F0E2         	movff	(LCD_Inst@c),??_LCD_Inst+0+0
+  2228  001AB4  0100               	movlb	0	; () banked
+  2229  001AB6  3BE2               	swapf	(??_LCD_Inst+0+0)&0ffh
+  2230  001AB8  0EF0               	movlw	(0ffh shl 4) & 0ffh
+  2231  001ABA  17E2               	andwf	(??_LCD_Inst+0+0)&0ffh
+  2232  001ABC  0EF0               	movlw	0F0h
+  2233  001ABE  0100               	movlb	0	; () banked
+  2234  001AC0  17E2               	andwf	(??_LCD_Inst+0+0)&0ffh
+  2235  001AC2  5083               	movf	((c:3971)),c,w	;volatile
+  2236  001AC4  0B0F               	andlw	low(0Fh)
+  2237  001AC6  0100               	movlb	0	; () banked
+  2238  001AC8  11E2               	iorwf	(??_LCD_Inst+0+0)&0ffh,w
+  2239  001ACA  6E83               	movwf	((c:3971)),c	;volatile
+  2240                           	line	49
+  2241                           ;lcd_portd.c: 49: LCD_Strobe();
+  2242  001ACC  ECBA  F00D         	call	_LCD_Strobe	;wreg free
+  2243                           	line	50
+  2244                           ;lcd_portd.c: 50: Wait_ms(10);
+  2245  001AD0  0E0A               	movlw	low(0Ah)
+  2246  001AD2  0100               	movlb	0	; () banked
+  2247  001AD4  0100               	movlb	0	; () banked
+  2248  001AD6  6FE3               	movwf	((?_Wait_ms))&0ffh
+  2249  001AD8  0E00               	movlw	high(0Ah)
+  2250  001ADA  0100               	movlb	0	; () banked
+  2251  001ADC  6FE4               	movwf	((?_Wait_ms+1))&0ffh
+  2252  001ADE  EC0C  F00D         	call	_Wait_ms	;wreg free
+  2253                           	line	51
+  2254                           ;lcd_portd.c: 51: }
+  2255  001AE2                     l122:
+  2256                           			; BSR set to: ?
+  2257                           
+  2258  001AE2  0012               	return
+  2259                           	opt stack 0
+  2260                           GLOBAL __end_of_LCD_Inst
+  2261  001AE4                     	__end_of_LCD_Inst:
+  2262                           	FNSIZE	_LCD_Inst,1,1
+  2263                           ; =============== function _LCD_Inst ends ======
+                                 ======
+  2264                           
+  2265                           	signat	_LCD_Inst,4216
+  2266                           	global	_Wait_ms
+  2267                           	global	??_Wait_ms
+  2268                           	global	?_Wait_ms
+  2269                                   psect   text11,class=CODE,space=0,reloc=
+                                 2
+  2270                           
+  2271                           	opt lm
+  2272                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+  2273                           	line	16
+  2274  000000                     	__size_of_Wait_ms	equ	__end_of_Wait_ms-_Wait_ms
+  2275                           ;lcd_portd.c: 15: void Wait_ms(unsigned int X)
+  2276                           ;lcd_portd.c: 16: {
+  2277                           	
+  2278  001A18                     _Wait_ms:		; BSR set to: ?
+  2279                           
+  2280                           	opt stack 28
+  2281                           	line	19
+  2282                           ;lcd_portd.c: 17: unsigned int i, j;
+  2283                           ;lcd_portd.c: 19: for (i=0; i<X; i++)
+  2284  001A18  0E00               	movlw	low(0)
+  2285  001A1A  0100               	movlb	0	; () banked
+  2286  001A1C  0100               	movlb	0	; () banked
+  2287  001A1E  6FE5               	movwf	((Wait_ms@i))&0ffh
+  2288  001A20  0E00               	movlw	high(0)
+  2289  001A22  0100               	movlb	0	; () banked
+  2290  001A24  6FE6               	movwf	((Wait_ms@i+1))&0ffh
+  2291  001A26  D026               	goto	l113
+  2292                           	line	20
+  2293                           	
+  2294  001A28                     l110:		; BSR set to: ?
+  2295                           
+  2296                           ;lcd_portd.c: 20: for (j=0; j<617; j++);
+  2297  001A28  0E00               	movlw	low(0)
+  2298  001A2A  0100               	movlb	0	; () banked
+  2299  001A2C  0100               	movlb	0	; () banked
+  2300  001A2E  6FE7               	movwf	((Wait_ms@j))&0ffh
+  2301  001A30  0E00               	movlw	high(0)
+  2302  001A32  0100               	movlb	0	; () banked
+  2303  001A34  6FE8               	movwf	((Wait_ms@j+1))&0ffh
+  2304  001A36  0E69               	movlw	069h
+  2305  001A38  0100               	movlb	0	; () banked
+  2306  001A3A  0100               	movlb	0	; () banked
+  2307  001A3C  5DE7               	subwf	((Wait_ms@j))&0ffh,w
+  2308  001A3E  0E02               	movlw	02h
+  2309  001A40  0100               	movlb	0	; () banked
+  2310  001A42  59E8               	subwfb	((Wait_ms@j+1))&0ffh,w
+  2311  001A44  A0D8               	btfss	status,0
+  2312  001A46  D001               	goto	u461
+  2313  001A48  D001               	goto	u460
+  2314  001A4A                     u461:
+  2315  001A4A  D001               	goto	l114
+  2316  001A4C                     u460:
+  2317  001A4C  D00F               	goto	l115
+  2318                           	
+  2319  001A4E                     l114:		; BSR set to: ?
+  2320                           
+  2321  001A4E  0100               	movlb	0	; () banked
+  2322  001A50  0100               	movlb	0	; () banked
+  2323  001A52  4BE7               	infsnz	((Wait_ms@j))&0ffh
+  2324  001A54  2BE8               	incf	((Wait_ms@j+1))&0ffh
+  2325  001A56  0E69               	movlw	069h
+  2326  001A58  0100               	movlb	0	; () banked
+  2327  001A5A  0100               	movlb	0	; () banked
+  2328  001A5C  5DE7               	subwf	((Wait_ms@j))&0ffh,w
+  2329  001A5E  0E02               	movlw	02h
+  2330  001A60  0100               	movlb	0	; () banked
+  2331  001A62  59E8               	subwfb	((Wait_ms@j+1))&0ffh,w
+  2332  001A64  A0D8               	btfss	status,0
+  2333  001A66  D001               	goto	u471
+  2334  001A68  D001               	goto	u470
+  2335  001A6A                     u471:
+  2336  001A6A  D7F1               	goto	l114
+  2337  001A6C                     u470:
+  2338                           	
+  2339  001A6C                     l115:		; BSR set to: ?
+  2340                           
+  2341                           	line	19
+  2342  001A6C  0100               	movlb	0	; () banked
+  2343  001A6E  0100               	movlb	0	; () banked
+  2344  001A70  4BE5               	infsnz	((Wait_ms@i))&0ffh
+  2345  001A72  2BE6               	incf	((Wait_ms@i+1))&0ffh
+  2346                           	
+  2347  001A74                     l113:		; BSR set to: ?
+  2348                           
+  2349  001A74  0100               	movlb	0	; () banked
+  2350  001A76  0100               	movlb	0	; () banked
+  2351  001A78  51E3               	movf	((Wait_ms@X))&0ffh,w
+  2352  001A7A  0100               	movlb	0	; () banked
+  2353  001A7C  0100               	movlb	0	; () banked
+  2354  001A7E  5DE5               	subwf	((Wait_ms@i))&0ffh,w
+  2355  001A80  0100               	movlb	0	; () banked
+  2356  001A82  0100               	movlb	0	; () banked
+  2357  001A84  51E4               	movf	((Wait_ms@X+1))&0ffh,w
+  2358  001A86  0100               	movlb	0	; () banked
+  2359  001A88  0100               	movlb	0	; () banked
+  2360  001A8A  59E6               	subwfb	((Wait_ms@i+1))&0ffh,w
+  2361  001A8C  A0D8               	btfss	status,0
+  2362  001A8E  D001               	goto	u481
+  2363  001A90  D001               	goto	u480
+  2364  001A92                     u481:
+  2365  001A92  D7CA               	goto	l110
+  2366  001A94                     u480:
+  2367                           	
+  2368  001A94                     l111:		; BSR set to: ?
+  2369                           
+  2370                           	line	21
+  2371                           ;lcd_portd.c: 21: }
+  2372  001A94                     l109:
+  2373                           			; BSR set to: ?
+  2374                           
+  2375  001A94  0012               	return
+  2376                           	opt stack 0
+  2377                           GLOBAL __end_of_Wait_ms
+  2378  001A96                     	__end_of_Wait_ms:
+  2379                           	FNSIZE	_Wait_ms,4,2
+  2380                           ; =============== function _Wait_ms ends =======
+                                 =====
+  2381                           
+  2382                           	signat	_Wait_ms,4216
+  2383                           	global	_LCD_Strobe
+  2384                           	global	??_LCD_Strobe
+  2385                           	global	?_LCD_Strobe
+  2386                                   psect   text12,class=CODE,space=0,reloc=
+                                 2
+  2387                           
+  2388                           	opt lm
+  2389                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+  2390                           	line	32
+  2391  000000                     	__size_of_LCD_Strobe	equ	__end_of_LCD_Strobe-_L
+                                 CD_Strobe
+  2392                           ;lcd_portd.c: 31: void LCD_Strobe(void)
+  2393                           ;lcd_portd.c: 32: {
+  2394                           	
+  2395  001B74                     _LCD_Strobe:		; BSR set to: ?
+  2396                           
+  2397                           	opt stack 28
+  2398                           	line	33
+  2399                           ;lcd_portd.c: 33: RD3 = 0;
+  2400  001B74  9683               	bcf	c:(31771/8),(31771)&7	;volatile
+  2401                           	line	34
+  2402                           ;lcd_portd.c: 34: LCD_Pause();
+  2403  001B76  EC90  F00D         	call	_LCD_Pause	;wreg free
+  2404                           	line	35
+  2405                           ;lcd_portd.c: 35: RD3 = 1;
+  2406  001B7A  8683               	bsf	c:(31771/8),(31771)&7	;volatile
+  2407                           	line	36
+  2408                           ;lcd_portd.c: 36: LCD_Pause();
+  2409  001B7C  EC90  F00D         	call	_LCD_Pause	;wreg free
+  2410                           	line	37
+  2411                           ;lcd_portd.c: 37: RD3 = 0;
+  2412  001B80  9683               	bcf	c:(31771/8),(31771)&7	;volatile
+  2413                           	line	38
+  2414                           ;lcd_portd.c: 38: LCD_Pause();
+  2415  001B82  EC90  F00D         	call	_LCD_Pause	;wreg free
+  2416                           	line	39
+  2417                           ;lcd_portd.c: 39: }
+  2418  001B86                     l121:
+  2419                           			; BSR set to: ?
+  2420                           
+  2421  001B86  0012               	return
+  2422                           	opt stack 0
+  2423                           GLOBAL __end_of_LCD_Strobe
+  2424  001B88                     	__end_of_LCD_Strobe:
+  2425                           	FNSIZE	_LCD_Strobe,0,0
+  2426                           ; =============== function _LCD_Strobe ends ====
+                                 ========
+  2427                           
+  2428                           	signat	_LCD_Strobe,88
+  2429                           	global	_LCD_Pause
+  2430                           	global	??_LCD_Pause
+  2431                           	global	?_LCD_Pause
+  2432                                   psect   text13,class=CODE,space=0,reloc=
+                                 2
+  2433                           
+  2434                           	opt lm
+  2435                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\lcd_portd.c"
+  2436                           	line	25
+  2437  000000                     	__size_of_LCD_Pause	equ	__end_of_LCD_Pause-_LCD
+                                 _Pause
+  2438                           ;lcd_portd.c: 24: void LCD_Pause(void)
+  2439                           ;lcd_portd.c: 25: {
+  2440                           	
+  2441  001B20                     _LCD_Pause:		; BSR set to: ?
+  2442                           
+  2443                           	opt stack 27
+  2444                           	line	27
+  2445  001B20  0100               	movlb	0	; () banked
+  2446  001B22  6FF4               	movwf	(??_LCD_Pause+1+0)&0ffh
+  2447  001B24  0E00               	movlw	low(0)
+  2448  001B26  0100               	movlb	0	; () banked
+  2449  001B28  0100               	movlb	0	; () banked
+  2450  001B2A  6FF3               	movwf	((LCD_Pause@x))&0ffh
+  2451  001B2C  0100               	movlb	0	; () banked
+  2452  001B2E  51F4               	movf	(??_LCD_Pause+1+0)&0ffh,w
+  2453  001B30  0E13               	movlw	(014h-1)
+  2454  001B32  0100               	movlb	0	; () banked
+  2455  001B34  0100               	movlb	0	; () banked
+  2456  001B36  65F3               	cpfsgt	((LCD_Pause@x))&0ffh
+  2457  001B38  D001               	goto	u491
+  2458  001B3A  D001               	goto	u490
+  2459  001B3C                     u491:
+  2460  001B3C  D001               	goto	l118
+  2461  001B3E                     u490:
+  2462  001B3E  D00A               	goto	l119
+  2463                           	
+  2464  001B40                     l118:		; BSR set to: ?
+  2465                           
+  2466  001B40  0100               	movlb	0	; () banked
+  2467  001B42  0100               	movlb	0	; () banked
+  2468  001B44  2BF3               	incf	((LCD_Pause@x))&0ffh
+  2469  001B46  0E13               	movlw	(014h-1)
+  2470  001B48  0100               	movlb	0	; () banked
+  2471  001B4A  0100               	movlb	0	; () banked
+  2472  001B4C  65F3               	cpfsgt	((LCD_Pause@x))&0ffh
+  2473  001B4E  D001               	goto	u501
+  2474  001B50  D001               	goto	u500
+  2475  001B52                     u501:
+  2476  001B52  D7F6               	goto	l118
+  2477  001B54                     u500:
+  2478                           	
+  2479  001B54                     l119:		; BSR set to: ?
+  2480                           
+  2481                           	line	28
+  2482                           ;lcd_portd.c: 28: }
+  2483  001B54                     l117:
+  2484                           			; BSR set to: ?
+  2485                           
+  2486  001B54  0012               	return
+  2487                           	opt stack 0
+  2488                           GLOBAL __end_of_LCD_Pause
+  2489  001B56                     	__end_of_LCD_Pause:
+  2490                           	FNSIZE	_LCD_Pause,2,0
+  2491                           ; =============== function _LCD_Pause ends =====
+                                 =======
+  2492                           
+  2493                           	signat	_LCD_Pause,88
+  2494                           	FNCALL	_main,_LCD_Init
+  2495                           	FNCALL	_main,_LCD_Move
+  2496                           	FNCALL	_main,_LCD_Write
+  2497                           	FNCALL	_main,___lwmod
+  2498                           	FNCALL	_main,_LCD_Out
+  2499                           	FNCALL	_main,_SCI_Out
+  2500                           	FNCALL	_main,_SCI_CRLF
+  2501                           	FNCALL	_LCD_Move,_LCD_Inst
+  2502                           	FNCALL	_LCD_Out,_LCD_Write
+  2503                           	FNCALL	_LCD_Out,___almod
+  2504                           	FNCALL	_LCD_Out,___aldiv
+  2505                           	FNCALL	_SCI_Out,___almod
+  2506                           	FNCALL	_SCI_Out,___aldiv
+  2507                           	FNCALL	_LCD_Init,_LCD_Inst
+  2508                           	FNCALL	_LCD_Init,_Wait_ms
+  2509                           	FNCALL	_LCD_Write,_LCD_Strobe
+  2510                           	FNCALL	_LCD_Inst,_LCD_Strobe
+  2511                           	FNCALL	_LCD_Inst,_Wait_ms
+  2512                           	FNCALL	_LCD_Strobe,_LCD_Pause
+  2513                           	FNROOT	_main
+  2514                                   psect   smallconst,class=SMALLCONST,spac
+                                 e=0,reloc=2
+  2515  001000  00                 	db	0	;reserve
+  2516                           	global	_MSG0
+  2517                           	file	"C:\Users\pfaff\OneDrive\Documents\ECE 376
+                                 \HW 7\HW 7-1.c"
+  2518                           	line	9
+  2519  001001                     _MSG0:
+  2520  001001  46                 	db	low(046h)
+  2521  001002  6F                 	db	low(06Fh)
+  2522  001003  75                 	db	low(075h)
+  2523  001004  72                 	db	low(072h)
+  2524  001005  2D                 	db	low(02Dh)
+  2525  001006  53                 	db	low(053h)
+  2526  001007  69                 	db	low(069h)
+  2527  001008  64                 	db	low(064h)
+  2528  001009  65                 	db	low(065h)
+  2529  00100A  64                 	db	low(064h)
+  2530  00100B  20                 	db	low(020h)
+  2531  00100C  44                 	db	low(044h)
+  2532  00100D  69                 	db	low(069h)
+  2533  00100E  65                 	db	low(065h)
+  2534  00100F  20                 	db	low(020h)
+  2535  001010  20                 	db	low(020h)
+  2536  001011  20                 	db	low(020h)
+  2537  001012  20                 	db	low(020h)
+  2538  001013  20                 	db	low(020h)
+  2539  001014  20                 	db	low(020h)
+  2540  001015  20                 	db	low(020h)
+  2541                           	global	_MSG0
+  2542                           	global	_ADCON0
+  2543  000000                     _ADCON0	equ	0xFC2
+  2544                           	global	_ADCON1
+  2545  000000                     _ADCON1	equ	0xFC1
+  2546                           	global	_ADCON2
+  2547  000000                     _ADCON2	equ	0xFC0
+  2548                           	global	_PORTD
+  2549  000000                     _PORTD	equ	0xF83
+  2550                           	global	_RCSTA
+  2551  000000                     _RCSTA	equ	0xFAB
+  2552                           	global	_SPBRG
+  2553  000000                     _SPBRG	equ	0xFAF
+  2554                           	global	_TRISA
+  2555  000000                     _TRISA	equ	0xF92
+  2556                           	global	_TRISB
+  2557  000000                     _TRISB	equ	0xF93
+  2558                           	global	_TRISC
+  2559  000000                     _TRISC	equ	0xF94
+  2560                           	global	_TRISD
+  2561  000000                     _TRISD	equ	0xF95
+  2562                           	global	_TRISE
+  2563  000000                     _TRISE	equ	0xF96
+  2564                           	global	_TXREG
+  2565  000000                     _TXREG	equ	0xFAD
+  2566                           	global	_TXSTA
+  2567  000000                     _TXSTA	equ	0xFAC
+  2568                           	global	_BRG16
+  2569  000000                     _BRG16	equ	0x7DC3
+  2570                           	global	_BRGH
+  2571  000000                     _BRGH	equ	0x7D62
+  2572                           	global	_RB0
+  2573  000000                     _RB0	equ	0x7C08
+  2574                           	global	_RCIE
+  2575  000000                     _RCIE	equ	0x7CED
+  2576                           	global	_RD1
+  2577  000000                     _RD1	equ	0x7C19
+  2578                           	global	_RD2
+  2579  000000                     _RD2	equ	0x7C1A
+  2580                           	global	_RD3
+  2581  000000                     _RD3	equ	0x7C1B
+  2582                           	global	_SYNC
+  2583  000000                     _SYNC	equ	0x7D64
+  2584                           	global	_TRMT
+  2585  000000                     _TRMT	equ	0x7D61
+  2586                           	global	_TXIE
+  2587  000000                     _TXIE	equ	0x7CEC
+  2588  001016  00                 	db 0	; dummy byte at the end
+  2589                           	psect	intsave_regs,class=BIGRAM,space=1
+  2590                           	PSECT	param0,class=BANK0,space=1
+  2591                           	GLOBAL	__Lparam0
+  2592                           	FNCONF	param0,??,?
+  2593                           GLOBAL	__Lparam, __Hparam
+  2594                           GLOBAL	__Lparam0, __Hparam0
+  2595  000000                     __Lparam	EQU	__Lparam0
+  2596  000000                     __Hparam	EQU	__Hparam0
+
+
+HI-TECH Software PICC-18 Macro Assembler V9.63PL3 build 4692 
+Symbol Table                                           Mon Feb 23 15:08:37 2026
+
+        ?_LCD_Strobe 00F3                  l110 1A28  
+                l111 1A94                  l121 1B86  
+                l113 1A74                  l114 1A4E  
+                l122 1AE2                  l130 1572  
+                l115 1A6C                  l203 13EA  
+                l211 13AA                  l131 142E  
+                l123 1A16                  l220 1610  
+                l212 130C                  l204 1274  
+                l140 1868                  l132 1442  
+                l124 19B2                  l117 1B54  
+                l109 1A94                  l221 1636  
+                l213 138E                  l205 12A8  
+                l141 16FE                  l133 1462  
+                l125 19D2                  l118 1B40  
+                l214 13D8                  l206 13AA  
+                l150 1868                  l134 14FE  
+                l126 19F4                  l119 1B54  
+                l215 16FA                  l223 16BA  
+                l207 1300                  l143 1706  
+                l127 1A16                  l128 1B1E  
+                l224 1636                  l216 15C0  
+                l208 12E6                  l152 182A  
+                l144 1738                  l160 1B58  
+                l136 1510                  l225 169E  
+                l217 15EC                  l209 130C  
+                l129 1992                  l153 181E  
+                l145 173C                  l137 1572  
+                l226 16E8                  l218 16BA  
+                l146 175C                  l162 1B60  
+                l170 1222                  l219 162A  
+                l155 1826                  l147 17F8  
+                l163 1B66                  l139 1536  
+                l171 1114                  l156 182C  
+                l500 188C                  l149 180A  
+                l165 1B6E                  l501 18AA  
+                l173 1116                  l158 1834  
+                l159 1B72                  l503 18F6  
+                l175 111E                  l167 108A  
+                l504 18AA                  l176 113A  
+                l168 10CA                  l505 18E2  
+                l177 1120                  l178 1142  
+                l497 1900                  l498 18F6  
+                l499 189E                  _RB0 007C08  
+                _RD1 007C19                  _RD2 007C1A  
+                _RD3 007C1B                  u500 1B54  
+                u501 1B52                  u510 19A0  
+                u511 199E                  u600 1572  
+                u520 19C0                  u601 1570  
+                u521 19BE                  u610 1706  
+                u530 19E2                  u611 1704  
+                u531 19E0                  u460 1A4C  
+                u620 1712                  u700 1B60  
+                u540 1A04                  u461 1A4A  
+                u621 1710                  u701 1B5E  
+                u541 1A02                  u470 1A6C  
+                u630 175A                  u710 1B6E  
+                u550 13F8                  u471 1A6A  
+                u631 1758                  u711 1B6C  
+                u551 13F6                  u480 1A94  
+                u800 1358                  u640 17F8  
+                u560 1460                  u720 1088  
+                u481 1A92                  u801 1356  
+                u641 17F6                  u561 145E  
+                u721 1086                  u490 1B3E  
+                u810 13B8                  u650 1808  
+                u570 14FE                  u730 10CA  
+                u491 1B3C                  u811 13B6  
+                u651 1806                  u571 14FC  
+                u731 10C8                  u820 1590  
+                u660 181C                  u580 150E  
+                u740 111E                  u821 158E  
+                u661 181A                  u581 150C  
+                u741 111C                  u830 15CC  
+                u670 1826                  u590 1522  
+                u750 1142                  u831 15CA  
+                u671 1824                  u591 1520  
+                u751 1140                  u840 15FE  
+                u760 1244                  u680 1834  
+                u841 15FC                  u761 1242  
+                u681 1832                  u850 1636  
+                u770 1280                  u690 1868  
+                u851 1634                  u771 127E  
+                u691 1866                  u860 166E  
+                u780 12D4                  u861 166C  
+                u781 12D2                  u870 16C8  
+                u790 130C                  u871 16C6  
+                u791 130A      __end_of_LCD_Out 1574  
+               _BRGH 007D62                 u1520 187A  
+               u1521 1878                 u1530 18AA  
+               u1531 18A8                 u1540 18CA  
+               u1541 18C8                 _MSG0 1001  
+               _RCIE 007CED                 _TRMT 007D61  
+               _TXIE 007CEC                 _SYNC 007D64  
+    __end_of_SCI_Out 186A                 _main 1018  
+               indf0 000FEF                 fsr0l 000FE9  
+               start 0800          LCD_Out@DATA 00DF  
+        LCD_Move@Col 00E0          LCD_Move@Row 00DF  
+   __end_of_LCD_Init 1994     __end_of_LCD_Inst 1AE4  
+   __end_of_LCD_Move 1A18      __end_of_Wait_ms 1A96  
+    __end_of___aldiv 13EC      __end_of___almod 16FC  
+              ?_main 00D9                _BRG16 007DC3  
+    __end_of___lwmod 1902                _RCSTA 000FAB  
+   __end_of_SCI_CRLF 1B74                _SPBRG 000FAF  
+              _PORTD 000F83                _TRISA 000F92  
+              _TRISB 000F93                _TRISC 000F94  
+              _TRISD 000F95                _TRISE 000F96  
+              _TXREG 000FAD                _TXSTA 000FAC  
+              main@i 00D9                tablat 000FF5  
+              status 000FD8         __end_of_main 1228  
+             ??_main 00D9        __activetblptr 000003  
+  __end_of_LCD_Pause 1B56            ??_LCD_Out 00E5  
+  __end_of_LCD_Write 1B20            ??_SCI_Out 00E5  
+             _ADCON0 000FC2               _ADCON1 000FC1  
+             _ADCON2 000FC0               __Ldata 000000  
+          ??_Wait_ms 00E5            ??___aldiv 00F9  
+          ??___almod 00F9            ??___lwmod 00E3  
+       __mediumconst 1018               tblptrh 000FF7  
+             tblptrl 000FF6               tblptru 000FF8  
+         __accesstop 0080            ?_LCD_Init 00DF  
+          ?_LCD_Inst 00E1            ?_LCD_Move 00DF  
+          ?_SCI_CRLF 00DF            LCD_Inst@c 00E1  
+       ??_LCD_Strobe 00F3           ??_LCD_Init 00DF  
+         ??_LCD_Inst 00E2           ??_LCD_Move 00E1  
+ __end_of_LCD_Strobe 1B88           ??_SCI_CRLF 00DF  
+        SCI_Out@DATA 00DF              _LCD_Out 13EC  
+            _SCI_Out 16FC              __Hparam 0100  
+            __Lparam 00D9              _Wait_ms 1A18  
+            ___aldiv 1228              ___almod 1574  
+            ___lwmod 186A              __ramtop 1000  
+   ___aldiv@dividend 00F1              main@d20 00DB  
+          _LCD_Pause 1B20            _LCD_Write 1AE4  
+      __Lmediumconst 1018     ___aldiv@quotient 00FB  
+         ?_LCD_Pause 00F3           ?_LCD_Write 00F1  
+         LCD_Pause@x 00F3           LCD_Write@c 00F1  
+           ?_LCD_Out 00DF             LCD_Out@A 00E6  
+           LCD_Out@D 00E3             LCD_Out@N 00E4  
+           LCD_Out@i 00E5             ?_SCI_Out 00DF  
+        ??_LCD_Pause 00F3          ??_LCD_Write 00F2  
+           ?_Wait_ms 00E3             SCI_Out@A 00E6  
+           SCI_Out@D 00E3             SCI_Out@N 00E4  
+           SCI_Out@i 00E5             ?___aldiv 00F1  
+           ?___almod 00F1             ?___lwmod 00DF  
+   ___almod@dividend 00F1          __smallconst 1000  
+    ___aldiv@divisor 00F5      ___aldiv@counter 00F9  
+           _LCD_Init 1902             _LCD_Inst 1A96  
+           _LCD_Move 1994             _SCI_CRLF 1B56  
+           __Hparam0 0100             __Lparam0 00D9  
+           Wait_ms@X 00E3             Wait_ms@i 00E5  
+           Wait_ms@j 00E7         __Lsmallconst 1000  
+    ___almod@divisor 00F5      ___almod@counter 00FA  
+         _LCD_Strobe 1B74     ___lwmod@dividend 00DF  
+    ___lwmod@divisor 00E1      ___lwmod@counter 00E3  
+       ___aldiv@sign 00FA         ___almod@sign 00F9  

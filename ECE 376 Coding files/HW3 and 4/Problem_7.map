@@ -1,0 +1,82 @@
+MPLINK 4.49, Linker
+Linker Map File - Created Thu Jan 29 16:33:13 2026
+
+                                 Section Info
+                  Section       Type    Address   Location Size(Bytes)
+                ---------  ---------  ---------  ---------  ---------
+                   .org_0       code   0x000000    program   0x000000
+                   .org_1       code   0x000800    program   0x000120
+
+
+
+                              Program Memory Usage 
+                               Start         End      
+                           ---------   ---------      
+                            0x000800    0x00091f      
+            288 out of 66584 program addresses used, program memory utilization is 0%
+
+
+
+                              Symbols - Sorted by Name
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                       B0   0x000850    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B0a   0x000854    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B0b   0x000858    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B1   0x00086a    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B1a   0x00086e    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B1b   0x000872    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B2   0x000884    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B2a   0x000888    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B2b   0x00088c    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B3   0x00089e    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B3a   0x0008a2    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B3b   0x0008a6    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B4   0x0008b8    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B4a   0x0008bc    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B4b   0x0008c0    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B5   0x0008d2    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B5a   0x0008d6    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B5b   0x0008da    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B6   0x0008ec    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B6a   0x0008f0    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B6b   0x0008f4    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B7   0x000906    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B7a   0x00090a    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B7b   0x00090e    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                     Init   0x00083e    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                     Loop   0x000804    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+
+
+
+                              Symbols - Sorted by Address
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                     Loop   0x000804    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                     Init   0x00083e    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B0   0x000850    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B0a   0x000854    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B0b   0x000858    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B1   0x00086a    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B1a   0x00086e    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B1b   0x000872    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B2   0x000884    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B2a   0x000888    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B2b   0x00088c    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B3   0x00089e    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B3a   0x0008a2    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B3b   0x0008a6    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B4   0x0008b8    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B4a   0x0008bc    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B4b   0x0008c0    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B5   0x0008d2    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B5a   0x0008d6    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B5b   0x0008da    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B6   0x0008ec    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B6a   0x0008f0    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B6b   0x0008f4    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                       B7   0x000906    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B7a   0x00090a    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+                      B7b   0x00090e    program     static C:\Users\pfaff\OneDrive\Documents\ECE 376\HW3 and 4\Problem_7.asm
+
+

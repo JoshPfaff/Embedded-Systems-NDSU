@@ -1,0 +1,186 @@
+[p LITE_MODE AUTOSTATIC LFSROK EMI_WORD ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 18F4620 ]
+"90 C:\Users\pfaff\OneDrive\Documents\ECE 376\HW 11\HW 11-2.c
+[v F1475 `(v  1 t 0 ]
+"27
+[v _LCD_Line `(v  1 e 0 0 ]
+"37
+[v _Show_Note `(v  1 e 0 0 ]
+"84
+[v _Load_Compare `(v  1 e 0 0 ]
+"90
+[v _IntServe `I(v  1 e 0 0 ]
+"106
+[v _main `(v  1 e 0 0 ]
+"16 C:\Users\pfaff\OneDrive\Documents\ECE 376\HW 11\lcd_portd.c
+[v _Wait_ms `(v  1 e 0 0 ]
+"25
+[v _LCD_Pause `(v  1 e 0 0 ]
+"32
+[v _LCD_Strobe `(v  1 e 0 0 ]
+"44
+[v _LCD_Inst `(v  1 e 0 0 ]
+"54
+[v _LCD_Move `(v  1 e 0 0 ]
+"62
+[v _LCD_Write `(v  1 e 0 0 ]
+"73
+[v _LCD_Init `(v  1 e 0 0 ]
+"72 C:\Program Files (x86)\HI-TECH Software\PICC-18\PRO\9.63\include\pic18f4620.h
+[v _TMR1H `VNuc  1 e 1 @4047 ]
+"73
+[v _TMR1L `VNuc  1 e 1 @4046 ]
+"76
+[v _T1CON `Nuc  1 e 1 @4045 ]
+"90
+[v _ADCON1 `Nuc  1 e 1 @4033 ]
+"92
+[v _CCPR1H `VNuc  1 e 1 @4031 ]
+"93
+[v _CCPR1L `VNuc  1 e 1 @4030 ]
+"96
+[v _CCP1CON `VNuc  1 e 1 @4029 ]
+"117
+[v _TXREG `VNuc  1 e 1 @4013 ]
+"133
+[v _TRISE `VNuc  1 e 1 @3990 ]
+"134
+[v _TRISD `VNuc  1 e 1 @3989 ]
+"136
+[v _TRISC `VNuc  1 e 1 @3988 ]
+"137
+[v _TRISB `VNuc  1 e 1 @3987 ]
+"138
+[v _TRISA `VNuc  1 e 1 @3986 ]
+"148
+[v _PORTD `VNuc  1 e 1 @3971 ]
+"151
+[v _PORTB `VNuc  1 e 1 @3969 ]
+"166
+[v _PEIE `Nb  1 e 0 @32662 ]
+"167
+[v _GIE `Nb  1 e 0 @32663 ]
+"402
+[v _TRMT `VNb  1 e 0 @32097 ]
+"477
+[v _CCP1IF `VNb  1 e 0 @31986 ]
+"489
+[v _CCP1IE `Nb  1 e 0 @31978 ]
+"617
+[v _RD1 `VNb  1 e 0 @31769 ]
+"618
+[v _RD2 `VNb  1 e 0 @31770 ]
+"619
+[v _RD3 `VNb  1 e 0 @31771 ]
+"629
+[v _RC2 `VNb  1 e 0 @31762 ]
+"2 C:\Users\pfaff\OneDrive\Documents\ECE 376\HW 11\HW 11-2.c
+[v _MSG0 `DC[21]uc  1 e 21 0 ]
+"3
+[v _BLANK `DC[21]uc  1 e 21 0 ]
+"5
+[v _A3 `DCui  1 e 2 0 ]
+"6
+[v _B3 `DCui  1 e 2 0 ]
+"7
+[v _C4 `DCui  1 e 2 0 ]
+"8
+[v _D4 `DCui  1 e 2 0 ]
+"9
+[v _E4 `DCui  1 e 2 0 ]
+"10
+[v _F4 `DCui  1 e 2 0 ]
+"11
+[v _G4 `DCui  1 e 2 0 ]
+"12
+[v _A4 `DCui  1 e 2 0 ]
+"14
+[v _N `ui  1 e 2 @0 ]
+"15
+[v _PLAY `uc  1 e 1 @2 ]
+"106
+[v _main `(v  1 e 0 0 ]
+{
+"108
+[v _LASTKEY `uc  1 a 1 0 ]
+"107
+[v _KEY `uc  1 a 1 1 ]
+"209
+} 2
+"37
+[v _Show_Note `(v  1 e 0 0 ]
+{
+[v _key `uc  1 p 1 0 ]
+"80
+} 0
+"84
+[v _Load_Compare `(v  1 e 0 0 ]
+{
+[v _value `ui  1 p 2 0 ]
+"87
+} 0
+"73 C:\Users\pfaff\OneDrive\Documents\ECE 376\HW 11\lcd_portd.c
+[v _LCD_Init `(v  1 e 0 0 ]
+{
+"83
+} 0
+"27 C:\Users\pfaff\OneDrive\Documents\ECE 376\HW 11\HW 11-2.c
+[v _LCD_Line `(v  1 e 0 0 ]
+{
+"28
+[v _i `uc  1 a 1 0 ]
+"27
+[v _row `uc  1 p 1 0 ]
+[v _text `*.cDCuc  1 p 2 1 ]
+"31
+} 1
+"54 C:\Users\pfaff\OneDrive\Documents\ECE 376\HW 11\lcd_portd.c
+[v _LCD_Move `(v  1 e 0 0 ]
+{
+[v _Row `uc  1 p 1 0 ]
+[v _Col `uc  1 p 1 1 ]
+"59
+} 0
+"62
+[v _LCD_Write `(v  1 e 0 0 ]
+{
+[v _c `uc  1 p 1 0 ]
+"69
+} 0
+"44
+[v _LCD_Inst `(v  1 e 0 0 ]
+{
+[v _c `uc  1 p 1 0 ]
+"51
+} 0
+"32
+[v _LCD_Strobe `(v  1 e 0 0 ]
+{
+"39
+} 0
+"16
+[v _Wait_ms `(v  1 e 0 0 ]
+{
+"17
+[v _i `ui  1 a 2 0 ]
+[v _j `ui  1 a 2 2 ]
+"16
+[v _X `ui  1 p 2 0 ]
+"21
+} 4
+"25
+[v _LCD_Pause `(v  1 e 0 0 ]
+{
+"26
+[v _x `uc  1 a 1 0 ]
+"28
+} 1
+"90 C:\Users\pfaff\OneDrive\Documents\ECE 376\HW 11\HW 11-2.c
+[v _IntServe `I(v  1 e 0 0 ]
+{
+"91
+[v _TEMP `ui  1 a 2 0 ]
+"103
+} 2
