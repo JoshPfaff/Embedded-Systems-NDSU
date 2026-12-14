@@ -15,6 +15,9 @@ term-project implementation.
 - `ECE 376 Project-Test Docs/` - homework PDFs and Word documents, test
   solutions, photographs, project reports, and demonstration media.
 
+## YouTube Link for Assignment/Project Videos
+- https://www.youtube.com/@joshpfaff1340/shorts 
+
 ## Term project
 
 The term project is a reverse-beeper system for a PIC18 microcontroller. It
